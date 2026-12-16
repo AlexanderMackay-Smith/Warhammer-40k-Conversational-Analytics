@@ -1,0 +1,1849 @@
+<?xml version="1.0"?>
+<AlteryxDocument yxmdVer="2026.2" RunE2="T">
+  <Nodes>
+    <Node ToolID="23">
+      <GuiSettings Plugin="AlteryxGuiToolkit.ToolContainer.ToolContainer">
+        <Position x="774" y="54" width="1417" height="433" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <Caption><![CDATA[Units Table Cleaning ]]></Caption>
+          <Style TextColor="#314c4a" FillColor="#ecf2f2" BorderColor="#314c4a" Transparency="25" Margin="25" />
+          <Disabled value="True" />
+          <Folded value="False" />
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <AnnotationText><![CDATA[Units Table Cleaning ]]></AnnotationText>
+          <DefaultAnnotationText />
+          <Left value="False" />
+        </Annotation>
+      </Properties>
+      <ChildNodes>
+        <Node ToolID="1">
+          <GuiSettings Plugin="AlteryxBasePluginsGui.DbFileInput.DbFileInput">
+            <Position x="799" y="221" />
+          </GuiSettings>
+          <Properties>
+            <Configuration>
+              <Passwords />
+              <File OutputFileName="" RecordLimit="" SearchSubDirs="False" FileFormat="0">C:\Users\AlexanderMackay-Smit\Downloads\units (2).csv</File>
+              <FormatSpecificOptions>
+                <CodePage>28591</CodePage>
+                <Delimeter>,</Delimeter>
+                <IgnoreErrors>False</IgnoreErrors>
+                <FieldLen>254</FieldLen>
+                <AllowShareWrite>False</AllowShareWrite>
+                <HeaderRow>True</HeaderRow>
+                <IgnoreQuotes>DoubleQuotes</IgnoreQuotes>
+                <ImportLine>1</ImportLine>
+              </FormatSpecificOptions>
+            </Configuration>
+            <Annotation DisplayMode="0">
+              <Name />
+              <DefaultAnnotationText>units (2).csv</DefaultAnnotationText>
+              <Left value="False" />
+            </Annotation>
+            <MetaInfo connection="Output">
+              <RecordInfo>
+                <Field name="unit_id" size="254" source="File: C:\Users\AlexanderMackay-Smit\Downloads\units (2).csv" type="V_String" />
+                <Field name="name" size="254" source="File: C:\Users\AlexanderMackay-Smit\Downloads\units (2).csv" type="V_String" />
+                <Field name="faction_file" size="254" source="File: C:\Users\AlexanderMackay-Smit\Downloads\units (2).csv" type="V_String" />
+                <Field name="source_file" size="254" source="File: C:\Users\AlexanderMackay-Smit\Downloads\units (2).csv" type="V_String" />
+                <Field name="entry_type" size="254" source="File: C:\Users\AlexanderMackay-Smit\Downloads\units (2).csv" type="V_String" />
+                <Field name="is_top_level" size="254" source="File: C:\Users\AlexanderMackay-Smit\Downloads\units (2).csv" type="V_String" />
+                <Field name="is_linked_child" size="254" source="File: C:\Users\AlexanderMackay-Smit\Downloads\units (2).csv" type="V_String" />
+                <Field name="parent_unit" size="254" source="File: C:\Users\AlexanderMackay-Smit\Downloads\units (2).csv" type="V_String" />
+                <Field name="points" size="254" source="File: C:\Users\AlexanderMackay-Smit\Downloads\units (2).csv" type="V_String" />
+                <Field name="M" size="254" source="File: C:\Users\AlexanderMackay-Smit\Downloads\units (2).csv" type="V_String" />
+                <Field name="T" size="254" source="File: C:\Users\AlexanderMackay-Smit\Downloads\units (2).csv" type="V_String" />
+                <Field name="SV" size="254" source="File: C:\Users\AlexanderMackay-Smit\Downloads\units (2).csv" type="V_String" />
+                <Field name="W" size="254" source="File: C:\Users\AlexanderMackay-Smit\Downloads\units (2).csv" type="V_String" />
+                <Field name="LD" size="254" source="File: C:\Users\AlexanderMackay-Smit\Downloads\units (2).csv" type="V_String" />
+                <Field name="OC" size="254" source="File: C:\Users\AlexanderMackay-Smit\Downloads\units (2).csv" type="V_String" />
+                <Field name="invuln_sv" size="254" source="File: C:\Users\AlexanderMackay-Smit\Downloads\units (2).csv" type="V_String" />
+              </RecordInfo>
+            </MetaInfo>
+          </Properties>
+          <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxDbFileInput" />
+        </Node>
+        <Node ToolID="2">
+          <GuiSettings Plugin="AlteryxBasePluginsGui.BrowseV2.BrowseV2">
+            <Position x="835" y="103" />
+          </GuiSettings>
+          <Properties>
+            <Configuration>
+              <TempFile>C:\Users\ALEXAN~1\AppData\Local\Temp\Alteryx\Engine_18388_47abbc20544a440d833de516f0a11ba9_\Engine_18388_2cffe8c9689a40898c81bd465132a852~.yxdb</TempFile>
+              <TempFileDataProfiling />
+              <Layout>
+                <ViewMode>Single</ViewMode>
+                <ViewSize value="100" />
+                <View1>
+                  <DefaultTab>Profile</DefaultTab>
+                  <Hints>
+                    <Table />
+                  </Hints>
+                </View1>
+                <View2 />
+              </Layout>
+            </Configuration>
+            <Annotation DisplayMode="0">
+              <Name />
+              <DefaultAnnotationText />
+              <Left value="False" />
+            </Annotation>
+          </Properties>
+          <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxBrowseV2" />
+        </Node>
+        <Node ToolID="21">
+          <GuiSettings Plugin="AlteryxBasePluginsGui.DbFileOutput.DbFileOutput">
+            <Position x="2107" y="235" />
+          </GuiSettings>
+          <Properties>
+            <Configuration>
+              <File MaxRecords="" FileFormat="0">G:\.shortcut-targets-by-id\0B_IJ_tfFjCcLcS1NZ0tCdV9RNlU\010. Data School\DS60\ALEXANDER\Alteryx\40k data\units.csv</File>
+              <Passwords />
+              <Disable>False</Disable>
+              <FormatSpecificOptions>
+                <LineEndStyle>CRLF</LineEndStyle>
+                <Delimeter>,</Delimeter>
+                <ForceQuotes>False</ForceQuotes>
+                <HeaderRow>True</HeaderRow>
+                <CodePage>65001</CodePage>
+                <WriteBOM>True</WriteBOM>
+                <SuppressBlankFile>False</SuppressBlankFile>
+              </FormatSpecificOptions>
+              <MultiFile value="False" />
+            </Configuration>
+            <Annotation DisplayMode="0">
+              <Name />
+              <DefaultAnnotationText>units.csv</DefaultAnnotationText>
+              <Left value="False" />
+            </Annotation>
+          </Properties>
+          <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxDbFileOutput" />
+        </Node>
+        <Node ToolID="14">
+          <GuiSettings Plugin="AlteryxGuiToolkit.ToolContainer.ToolContainer">
+            <Position x="942" y="114" width="673" height="348" />
+          </GuiSettings>
+          <Properties>
+            <Configuration>
+              <Caption>Filtering out legacy units and making Allegiance/Factions/Chapter columns</Caption>
+              <Style TextColor="#314c4a" FillColor="#ffffff" BorderColor="#314c4a" Transparency="25" Margin="25" />
+              <Disabled value="True" />
+              <Folded value="False" />
+            </Configuration>
+            <Annotation DisplayMode="0">
+              <Name />
+              <AnnotationText>Filtering out legacy units and making Allegiance/Factions/Chapter columns</AnnotationText>
+              <DefaultAnnotationText />
+              <Left value="False" />
+            </Annotation>
+          </Properties>
+          <ChildNodes>
+            <Node ToolID="4">
+              <GuiSettings Plugin="AlteryxBasePluginsGui.TextToColumns.TextToColumns">
+                <Position x="1087" y="271" />
+              </GuiSettings>
+              <Properties>
+                <Configuration>
+                  <Field>faction_file</Field>
+                  <ErrorHandling>Last</ErrorHandling>
+                  <RootName>faction</RootName>
+                  <Delimeters value="-" />
+                  <NumFields value="2" />
+                  <Mode value="Columns" />
+                  <Flags value="0" />
+                </Configuration>
+                <Annotation DisplayMode="0">
+                  <Name />
+                  <DefaultAnnotationText />
+                  <Left value="False" />
+                </Annotation>
+              </Properties>
+              <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxTextToColumns" />
+            </Node>
+            <Node ToolID="7">
+              <GuiSettings Plugin="AlteryxBasePluginsGui.Formula.Formula">
+                <Position x="1219" y="271" />
+              </GuiSettings>
+              <Properties>
+                <Configuration>
+                  <FormulaFields>
+                    <FormulaField expression="Trim(Replace([faction2], &quot;Library&quot;, &quot;&quot;))&#xA;" field="faction2" size="254" type="V_String" enabled="true" />
+                    <FormulaField expression="Trim(Replace([faction1], &quot;Aeldari&quot;, &quot;Xenos&quot;))" field="faction1" size="254" type="V_String" enabled="true" />
+                  </FormulaFields>
+                </Configuration>
+                <Annotation DisplayMode="0">
+                  <Name />
+                  <DefaultAnnotationText>faction2 = Trim(Replace([faction2], "Library", ""))
+
+faction1 = Trim(Replace([fa...</DefaultAnnotationText>
+                  <Left value="False" />
+                </Annotation>
+              </Properties>
+              <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxFormula" />
+            </Node>
+            <Node ToolID="8">
+              <GuiSettings Plugin="AlteryxBasePluginsGui.BrowseV2.BrowseV2">
+                <Position x="1315" y="163" />
+              </GuiSettings>
+              <Properties>
+                <Configuration>
+                  <TempFile>C:\Users\ALEXAN~1\AppData\Local\Temp\Alteryx\Engine_9388_760989d5feae4713a1c0fb1473e7e8f0_\Engine_9388_7a60e369e7884772bb91f599e636ddb8~.yxdb</TempFile>
+                  <TempFileDataProfiling />
+                  <Layout>
+                    <ViewMode>Single</ViewMode>
+                    <ViewSize value="100" />
+                    <View1>
+                      <DefaultTab>Profile</DefaultTab>
+                      <Hints>
+                        <Table />
+                      </Hints>
+                    </View1>
+                    <View2 />
+                  </Layout>
+                </Configuration>
+                <Annotation DisplayMode="0">
+                  <Name />
+                  <DefaultAnnotationText />
+                  <Left value="False" />
+                </Annotation>
+              </Properties>
+              <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxBrowseV2" />
+            </Node>
+            <Node ToolID="9">
+              <GuiSettings Plugin="AlteryxBasePluginsGui.Filter.Filter">
+                <Position x="967" y="235" />
+              </GuiSettings>
+              <Properties>
+                <Configuration>
+                  <Mode>Simple</Mode>
+                  <Simple>
+                    <Operator>Contains</Operator>
+                    <Field>faction_file</Field>
+                    <Operands>
+                      <IgnoreTimeInDateTime>True</IgnoreTimeInDateTime>
+                      <DateType>fixed</DateType>
+                      <PeriodDate>2026-12-12 15:24:44</PeriodDate>
+                      <PeriodType>
+                      </PeriodType>
+                      <PeriodCount>0</PeriodCount>
+                      <Operand>Legends</Operand>
+                      <StartDate>2026-12-12 15:24:44</StartDate>
+                      <EndDate>2026-12-12 15:24:44</EndDate>
+                    </Operands>
+                  </Simple>
+                </Configuration>
+                <Annotation DisplayMode="0">
+                  <Name />
+                  <DefaultAnnotationText>Contains([faction_file],"Legends")</DefaultAnnotationText>
+                  <Left value="False" />
+                </Annotation>
+              </Properties>
+              <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxFilter" />
+            </Node>
+            <Node ToolID="11">
+              <GuiSettings Plugin="AlteryxBasePluginsGui.TextToColumns.TextToColumns">
+                <Position x="1339" y="235" />
+              </GuiSettings>
+              <Properties>
+                <Configuration>
+                  <Field>faction2</Field>
+                  <ErrorHandling>Last</ErrorHandling>
+                  <RootName>faction2</RootName>
+                  <Delimeters value="-" />
+                  <NumFields value="2" />
+                  <Mode value="Columns" />
+                  <Flags value="0" />
+                </Configuration>
+                <Annotation DisplayMode="0">
+                  <Name />
+                  <DefaultAnnotationText />
+                  <Left value="False" />
+                </Annotation>
+              </Properties>
+              <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxTextToColumns" />
+            </Node>
+            <Node ToolID="12">
+              <GuiSettings Plugin="AlteryxBasePluginsGui.AlteryxSelect.AlteryxSelect">
+                <Position x="1435" y="235" />
+              </GuiSettings>
+              <Properties>
+                <Configuration>
+                  <OrderChanged value="False" />
+                  <CommaDecimal value="False" />
+                  <SelectFields>
+                    <SelectField field="unit_id" selected="True" />
+                    <SelectField field="name" selected="True" />
+                    <SelectField field="faction_file" selected="True" />
+                    <SelectField field="source_file" selected="True" />
+                    <SelectField field="entry_type" selected="True" />
+                    <SelectField field="is_top_level" selected="True" />
+                    <SelectField field="is_linked_child" selected="True" />
+                    <SelectField field="parent_unit" selected="True" />
+                    <SelectField field="points" selected="True" />
+                    <SelectField field="M" selected="True" />
+                    <SelectField field="T" selected="True" />
+                    <SelectField field="SV" selected="True" />
+                    <SelectField field="W" selected="True" />
+                    <SelectField field="LD" selected="True" />
+                    <SelectField field="OC" selected="True" />
+                    <SelectField field="invuln_sv" selected="True" />
+                    <SelectField field="faction1" selected="True" rename="allegiance" />
+                    <SelectField field="faction2" selected="True" rename="faction" />
+                    <SelectField field="faction22" selected="True" rename="chapter" />
+                    <SelectField field="*Unknown" selected="False" />
+                  </SelectFields>
+                </Configuration>
+                <Annotation DisplayMode="0">
+                  <Name />
+                  <DefaultAnnotationText />
+                  <Left value="False" />
+                </Annotation>
+              </Properties>
+              <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxSelect" />
+            </Node>
+            <Node ToolID="13">
+              <GuiSettings Plugin="AlteryxBasePluginsGui.DataCleansePro.DataCleansePro">
+                <Position x="1531" y="235" />
+              </GuiSettings>
+              <Properties>
+                <Configuration>
+                  <RemoveNullRows value="False" />
+                  <RemoveNullColumns value="False" />
+                  <RemoveTabsLineBreaksAndDuplicates value="False" />
+                  <RemoveLeadingAndTrailingWhitespace value="True" />
+                  <RemoveAllWhitespaces value="False" />
+                  <RemoveHTMLTags value="False" />
+                  <RemoveInvisibleCharacters value="False" />
+                  <Fields>
+                    <Field value="unit_id" selected="True" />
+                    <Field value="name" selected="True" />
+                    <Field value="faction_file" selected="True" />
+                    <Field value="source_file" selected="True" />
+                    <Field value="entry_type" selected="True" />
+                    <Field value="is_top_level" selected="True" />
+                    <Field value="is_linked_child" selected="True" />
+                    <Field value="parent_unit" selected="True" />
+                    <Field value="points" selected="True" />
+                    <Field value="M" selected="True" />
+                    <Field value="T" selected="True" />
+                    <Field value="SV" selected="True" />
+                    <Field value="W" selected="True" />
+                    <Field value="LD" selected="True" />
+                    <Field value="OC" selected="True" />
+                    <Field value="invuln_sv" selected="True" />
+                    <Field value="Allegiance" selected="True" />
+                    <Field value="Faction" selected="True" />
+                    <Field value="Chapter" selected="True" />
+                    <Field value="*Unknown" selected="True" />
+                  </Fields>
+                  <RemoveLetters value="False" />
+                  <RemoveNumbers value="False" />
+                  <RemovePunctuation value="False" />
+                  <Letters value="" />
+                  <Numbers value="" />
+                  <Punctuations value="" />
+                  <Exceptions value="" />
+                  <Checkbox_ReplaceStringColumns value="False" />
+                  <Checkbox_ReplaceNumericColumns value="False" />
+                  <radioButton_ReplaceNullwithBlanks value="True" />
+                  <radioButton_ReplaceBlankswithNulls value="False" />
+                  <radioButton_ReplaceNullwithZero value="True" />
+                  <radioButton_ReplaceZerowithNulls value="False" />
+                  <ReplaceWithBlanks value="False" />
+                  <ReplaceWithZero value="False" />
+                  <CheckBox_ModifyCase value="False" />
+                  <ModifyCase value="none" />
+                </Configuration>
+                <Annotation DisplayMode="0">
+                  <Name />
+                  <DefaultAnnotationText />
+                  <Left value="False" />
+                </Annotation>
+              </Properties>
+              <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxDataCleanse" />
+            </Node>
+          </ChildNodes>
+        </Node>
+        <Node ToolID="22">
+          <GuiSettings Plugin="AlteryxGuiToolkit.ToolContainer.ToolContainer">
+            <Position x="1674" y="186" width="337" height="192" />
+          </GuiSettings>
+          <Properties>
+            <Configuration>
+              <Caption><![CDATA[Cleaning Stats Columns and renaming columns ]]></Caption>
+              <Style TextColor="#314c4a" FillColor="#ecf2f2" BorderColor="#314c4a" Transparency="25" Margin="25" />
+              <Disabled value="False" />
+              <Folded value="False" />
+            </Configuration>
+            <Annotation DisplayMode="0">
+              <Name />
+              <AnnotationText><![CDATA[Cleaning Stats Columns and renaming columns ]]></AnnotationText>
+              <DefaultAnnotationText />
+              <Left value="False" />
+            </Annotation>
+          </Properties>
+          <ChildNodes>
+            <Node ToolID="17">
+              <GuiSettings Plugin="AlteryxBasePluginsGui.MultiFieldFormula.MultiFieldFormula">
+                <Position x="1699" y="247" />
+              </GuiSettings>
+              <Properties>
+                <Configuration>
+                  <FieldType>Text</FieldType>
+                  <Fields orderChanged="False">
+                    <Field name="M" />
+                    <Field name="T" />
+                    <Field name="SV" />
+                    <Field name="W" />
+                    <Field name="LD" />
+                    <Field name="invuln_sv" />
+                    <Field name="unit_id" selected="False" />
+                    <Field name="name" selected="False" />
+                    <Field name="faction_file" selected="False" />
+                    <Field name="source_file" selected="False" />
+                    <Field name="entry_type" selected="False" />
+                    <Field name="is_top_level" selected="False" />
+                    <Field name="is_linked_child" selected="False" />
+                    <Field name="parent_unit" selected="False" />
+                    <Field name="points" selected="False" />
+                    <Field name="OC" selected="False" />
+                    <Field name="allegiance" selected="False" />
+                    <Field name="faction" selected="False" />
+                    <Field name="chapter" selected="False" />
+                    <Field name="*Unknown" selected="False" />
+                  </Fields>
+                  <CopyOutput value="False" />
+                  <Expression>REGEX_Replace([_CurrentField_], "[^0-9]", "")</Expression>
+                  <ChangeFieldType value="True" />
+                  <OutputFieldType type="Int32" size="4" scale="1" />
+                </Configuration>
+                <Annotation DisplayMode="0">
+                  <Name />
+                  <DefaultAnnotationText>REGEX_Replace([_CurrentField_], "[^0-9]", "")</DefaultAnnotationText>
+                  <Left value="False" />
+                </Annotation>
+              </Properties>
+              <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxMultiFieldFormula" />
+            </Node>
+            <Node ToolID="18">
+              <GuiSettings Plugin="AlteryxBasePluginsGui.AlteryxSelect.AlteryxSelect">
+                <Position x="1855" y="235" />
+              </GuiSettings>
+              <Properties>
+                <Configuration>
+                  <OrderChanged value="False" />
+                  <CommaDecimal value="False" />
+                  <SelectFields>
+                    <SelectField field="name" selected="True" rename="unit_name" />
+                    <SelectField field="faction_file" selected="False" />
+                    <SelectField field="source_file" selected="False" />
+                    <SelectField field="M" selected="True" rename="move_inches" />
+                    <SelectField field="T" selected="True" rename="toughness" />
+                    <SelectField field="SV" selected="True" rename="armour_save" />
+                    <SelectField field="W" selected="True" rename="wounds" />
+                    <SelectField field="LD" selected="True" rename="leadership" />
+                    <SelectField field="OC" selected="True" rename="objective_control" />
+                    <SelectField field="invuln_sv" selected="True" rename="invulnerable_save" />
+                    <SelectField field="*Unknown" selected="True" />
+                  </SelectFields>
+                </Configuration>
+                <Annotation DisplayMode="0">
+                  <Name />
+                  <DefaultAnnotationText />
+                  <Left value="False" />
+                </Annotation>
+              </Properties>
+              <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxSelect" />
+            </Node>
+          </ChildNodes>
+        </Node>
+      </ChildNodes>
+    </Node>
+    <Node ToolID="65">
+      <GuiSettings Plugin="AlteryxGuiToolkit.ToolContainer.ToolContainer">
+        <Position x="918" y="1506" width="685" height="195" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <Caption>Abilities table</Caption>
+          <Style TextColor="#314c4a" FillColor="#ecf2f2" BorderColor="#314c4a" Transparency="25" Margin="25" />
+          <Disabled value="True" />
+          <Folded value="False" />
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <AnnotationText>Abilities table</AnnotationText>
+          <DefaultAnnotationText />
+          <Left value="False" />
+        </Annotation>
+      </Properties>
+      <ChildNodes>
+        <Node ToolID="59">
+          <GuiSettings Plugin="AlteryxBasePluginsGui.DbFileInput.DbFileInput">
+            <Position x="943" y="1579" />
+          </GuiSettings>
+          <Properties>
+            <Configuration>
+              <Passwords />
+              <File OutputFileName="" RecordLimit="" SearchSubDirs="False" FileFormat="0">C:\Users\AlexanderMackay-Smit\Downloads\abilities.csv</File>
+              <FormatSpecificOptions>
+                <CodePage>65001</CodePage>
+                <Delimeter>,</Delimeter>
+                <IgnoreErrors>False</IgnoreErrors>
+                <FieldLen>254</FieldLen>
+                <AllowShareWrite>False</AllowShareWrite>
+                <HeaderRow>True</HeaderRow>
+                <IgnoreQuotes>DoubleQuotes</IgnoreQuotes>
+                <ImportLine>1</ImportLine>
+              </FormatSpecificOptions>
+            </Configuration>
+            <Annotation DisplayMode="0">
+              <Name />
+              <DefaultAnnotationText>abilities.csv</DefaultAnnotationText>
+              <Left value="False" />
+            </Annotation>
+            <MetaInfo connection="Output">
+              <RecordInfo>
+                <Field name="unit_id" size="254" source="File: C:\Users\AlexanderMackay-Smit\Downloads\abilities.csv" type="V_WString" />
+                <Field name="unit" size="254" source="File: C:\Users\AlexanderMackay-Smit\Downloads\abilities.csv" type="V_WString" />
+                <Field name="ability" size="254" source="File: C:\Users\AlexanderMackay-Smit\Downloads\abilities.csv" type="V_WString" />
+                <Field name="category" size="254" source="File: C:\Users\AlexanderMackay-Smit\Downloads\abilities.csv" type="V_WString" />
+                <Field name="text" size="254" source="File: C:\Users\AlexanderMackay-Smit\Downloads\abilities.csv" type="V_WString" />
+              </RecordInfo>
+            </MetaInfo>
+          </Properties>
+          <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxDbFileInput" />
+        </Node>
+        <Node ToolID="60">
+          <GuiSettings Plugin="AlteryxBasePluginsGui.AlteryxSelect.AlteryxSelect">
+            <Position x="1183" y="1555" />
+          </GuiSettings>
+          <Properties>
+            <Configuration>
+              <OrderChanged value="False" />
+              <CommaDecimal value="False" />
+              <SelectFields>
+                <SelectField field="unit_id" selected="True" />
+                <SelectField field="unit" selected="True" />
+                <SelectField field="ability" selected="True" rename="ability_name" />
+                <SelectField field="category" selected="True" rename="ability_category" />
+                <SelectField field="text" selected="True" rename="ability_text" />
+                <SelectField field="*Unknown" selected="False" />
+              </SelectFields>
+            </Configuration>
+            <Annotation DisplayMode="0">
+              <Name />
+              <DefaultAnnotationText />
+              <Left value="False" />
+            </Annotation>
+          </Properties>
+          <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxSelect" />
+        </Node>
+        <Node ToolID="61">
+          <GuiSettings Plugin="AlteryxBasePluginsGui.Unique.Unique">
+            <Position x="1063" y="1579" />
+          </GuiSettings>
+          <Properties>
+            <Configuration>
+              <UniqueFields>
+                <Field field="unit_id" />
+                <Field field="unit" />
+                <Field field="ability" />
+                <Field field="category" />
+                <Field field="text" />
+              </UniqueFields>
+            </Configuration>
+            <Annotation DisplayMode="0">
+              <Name />
+              <DefaultAnnotationText />
+              <Left value="False" />
+            </Annotation>
+          </Properties>
+          <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxUnique" />
+        </Node>
+        <Node ToolID="62">
+          <GuiSettings Plugin="AlteryxBasePluginsGui.Formula.Formula">
+            <Position x="1291" y="1555" />
+          </GuiSettings>
+          <Properties>
+            <Configuration>
+              <FormulaFields>
+                <FormulaField expression="Replace([ability_text], &quot;\n&quot;, &quot; &quot;)" field="ability_text" size="254" type="V_WString" enabled="true" />
+              </FormulaFields>
+            </Configuration>
+            <Annotation DisplayMode="0">
+              <Name />
+              <DefaultAnnotationText><![CDATA[ability_text = Replace([ability_text], "\n", " ")
+]]></DefaultAnnotationText>
+              <Left value="False" />
+            </Annotation>
+          </Properties>
+          <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxFormula" />
+        </Node>
+        <Node ToolID="63">
+          <GuiSettings Plugin="AlteryxBasePluginsGui.DataCleansePro.DataCleansePro">
+            <Position x="1387" y="1555" />
+          </GuiSettings>
+          <Properties>
+            <Configuration>
+              <RemoveNullRows value="False" />
+              <RemoveNullColumns value="False" />
+              <RemoveTabsLineBreaksAndDuplicates value="False" />
+              <RemoveLeadingAndTrailingWhitespace value="True" />
+              <RemoveAllWhitespaces value="False" />
+              <RemoveHTMLTags value="False" />
+              <RemoveInvisibleCharacters value="False" />
+              <Fields>
+                <Field value="unit_id" selected="True" />
+                <Field value="unit" selected="True" />
+                <Field value="ability_name" selected="True" />
+                <Field value="ability_category" selected="True" />
+                <Field value="ability_text" selected="True" />
+                <Field value="*Unknown" selected="True" />
+              </Fields>
+              <RemoveLetters value="False" />
+              <RemoveNumbers value="False" />
+              <RemovePunctuation value="False" />
+              <Letters value="" />
+              <Numbers value="" />
+              <Punctuations value="" />
+              <Exceptions value="" />
+              <Checkbox_ReplaceStringColumns value="False" />
+              <Checkbox_ReplaceNumericColumns value="False" />
+              <radioButton_ReplaceNullwithBlanks value="True" />
+              <radioButton_ReplaceBlankswithNulls value="False" />
+              <radioButton_ReplaceNullwithZero value="True" />
+              <radioButton_ReplaceZerowithNulls value="False" />
+              <ReplaceWithBlanks value="False" />
+              <ReplaceWithZero value="False" />
+              <CheckBox_ModifyCase value="False" />
+              <ModifyCase value="none" />
+            </Configuration>
+            <Annotation DisplayMode="0">
+              <Name />
+              <DefaultAnnotationText />
+              <Left value="False" />
+            </Annotation>
+          </Properties>
+          <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxDataCleanse" />
+        </Node>
+        <Node ToolID="64">
+          <GuiSettings Plugin="AlteryxBasePluginsGui.DbFileOutput.DbFileOutput">
+            <Position x="1507" y="1555" />
+          </GuiSettings>
+          <Properties>
+            <Configuration>
+              <File MaxRecords="" FileFormat="0">G:\.shortcut-targets-by-id\0B_IJ_tfFjCcLcS1NZ0tCdV9RNlU\010. Data School\DS60\ALEXANDER\Alteryx\40k data\abilities.csv</File>
+              <Passwords />
+              <Disable>False</Disable>
+              <FormatSpecificOptions>
+                <LineEndStyle>CRLF</LineEndStyle>
+                <Delimeter>,</Delimeter>
+                <ForceQuotes>False</ForceQuotes>
+                <HeaderRow>True</HeaderRow>
+                <CodePage>28591</CodePage>
+                <WriteBOM>True</WriteBOM>
+                <SuppressBlankFile>False</SuppressBlankFile>
+              </FormatSpecificOptions>
+              <MultiFile value="False" />
+            </Configuration>
+            <Annotation DisplayMode="0">
+              <Name />
+              <DefaultAnnotationText>abilities.csv</DefaultAnnotationText>
+              <Left value="False" />
+            </Annotation>
+          </Properties>
+          <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxDbFileOutput" />
+        </Node>
+      </ChildNodes>
+    </Node>
+    <Node ToolID="58">
+      <GuiSettings Plugin="AlteryxGuiToolkit.ToolContainer.ToolContainer">
+        <Position x="774" y="606" width="2182" height="688" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <Caption>weapon table/weapon keywords</Caption>
+          <Style TextColor="#314c4a" FillColor="#ecf2f2" BorderColor="#314c4a" Transparency="25" Margin="25" />
+          <Disabled value="True" />
+          <Folded value="False" />
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <AnnotationText>weapon table/weapon keywords</AnnotationText>
+          <DefaultAnnotationText />
+          <Left value="False" />
+        </Annotation>
+      </Properties>
+      <ChildNodes>
+        <Node ToolID="24">
+          <GuiSettings Plugin="AlteryxBasePluginsGui.DbFileInput.DbFileInput">
+            <Position x="799" y="787" />
+          </GuiSettings>
+          <Properties>
+            <Configuration>
+              <Passwords />
+              <File OutputFileName="" RecordLimit="" SearchSubDirs="False" FileFormat="0">C:\Users\AlexanderMackay-Smit\Downloads\weapons.csv</File>
+              <FormatSpecificOptions>
+                <CodePage>65001</CodePage>
+                <Delimeter>,</Delimeter>
+                <IgnoreErrors>False</IgnoreErrors>
+                <FieldLen>254</FieldLen>
+                <AllowShareWrite>False</AllowShareWrite>
+                <HeaderRow>True</HeaderRow>
+                <IgnoreQuotes>DoubleQuotes</IgnoreQuotes>
+                <ImportLine>1</ImportLine>
+              </FormatSpecificOptions>
+            </Configuration>
+            <Annotation DisplayMode="0">
+              <Name />
+              <DefaultAnnotationText>weapons.csv</DefaultAnnotationText>
+              <Left value="False" />
+            </Annotation>
+            <MetaInfo connection="Output">
+              <RecordInfo>
+                <Field name="unit_id" size="254" source="File: C:\Users\AlexanderMackay-Smit\Downloads\weapons.csv" type="V_WString" />
+                <Field name="unit" size="254" source="File: C:\Users\AlexanderMackay-Smit\Downloads\weapons.csv" type="V_WString" />
+                <Field name="weapon" size="254" source="File: C:\Users\AlexanderMackay-Smit\Downloads\weapons.csv" type="V_WString" />
+                <Field name="type" size="254" source="File: C:\Users\AlexanderMackay-Smit\Downloads\weapons.csv" type="V_WString" />
+                <Field name="range" size="254" source="File: C:\Users\AlexanderMackay-Smit\Downloads\weapons.csv" type="V_WString" />
+                <Field name="A" size="254" source="File: C:\Users\AlexanderMackay-Smit\Downloads\weapons.csv" type="V_WString" />
+                <Field name="skill" size="254" source="File: C:\Users\AlexanderMackay-Smit\Downloads\weapons.csv" type="V_WString" />
+                <Field name="S" size="254" source="File: C:\Users\AlexanderMackay-Smit\Downloads\weapons.csv" type="V_WString" />
+                <Field name="AP" size="254" source="File: C:\Users\AlexanderMackay-Smit\Downloads\weapons.csv" type="V_WString" />
+                <Field name="D" size="254" source="File: C:\Users\AlexanderMackay-Smit\Downloads\weapons.csv" type="V_WString" />
+                <Field name="keywords" size="254" source="File: C:\Users\AlexanderMackay-Smit\Downloads\weapons.csv" type="V_WString" />
+              </RecordInfo>
+            </MetaInfo>
+          </Properties>
+          <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxDbFileInput" />
+        </Node>
+        <Node ToolID="25">
+          <GuiSettings Plugin="AlteryxBasePluginsGui.BrowseV2.BrowseV2">
+            <Position x="871" y="655" />
+          </GuiSettings>
+          <Properties>
+            <Configuration>
+              <TempFile>C:\Users\ALEXAN~1\AppData\Local\Temp\Alteryx\Engine_38600_929eb789b1804e02b299fb3fb4bf052e_\Engine_38600_b6db782b957c4160b8ae920c634286bb~.yxdb</TempFile>
+              <TempFileDataProfiling />
+              <Layout>
+                <ViewMode>Single</ViewMode>
+                <ViewSize value="100" />
+                <View1>
+                  <DefaultTab>Profile</DefaultTab>
+                  <Hints>
+                    <Table />
+                  </Hints>
+                </View1>
+                <View2 />
+              </Layout>
+            </Configuration>
+            <Annotation DisplayMode="0">
+              <Name />
+              <DefaultAnnotationText />
+              <Left value="False" />
+            </Annotation>
+          </Properties>
+          <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxBrowseV2" />
+        </Node>
+        <Node ToolID="29">
+          <GuiSettings Plugin="AlteryxGuiToolkit.ToolContainer.ToolContainer">
+            <Position x="1326" y="761" width="300" height="195" />
+          </GuiSettings>
+          <Properties>
+            <Configuration>
+              <Caption>Creating a Weapon ID</Caption>
+              <Style TextColor="#314c4a" FillColor="#ecf2f2" BorderColor="#314c4a" Transparency="25" Margin="25" />
+              <Disabled value="False" />
+              <Folded value="False" />
+            </Configuration>
+            <Annotation DisplayMode="0">
+              <Name />
+              <AnnotationText>Creating a Weapon ID</AnnotationText>
+              <DefaultAnnotationText />
+              <Left value="False" />
+            </Annotation>
+          </Properties>
+          <ChildNodes>
+            <Node ToolID="36">
+              <GuiSettings Plugin="AlteryxBasePluginsGui.Sort.Sort">
+                <Position x="1447" y="810" />
+              </GuiSettings>
+              <Properties>
+                <Configuration>
+                  <SortInfo locale="1033">
+                    <Field field="weapon" order="Ascending" />
+                  </SortInfo>
+                </Configuration>
+                <Annotation DisplayMode="0">
+                  <Name />
+                  <DefaultAnnotationText>weapon - Ascending</DefaultAnnotationText>
+                  <Left value="False" />
+                </Annotation>
+              </Properties>
+              <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxSort" />
+            </Node>
+            <Node ToolID="37">
+              <GuiSettings Plugin="AlteryxBasePluginsGui.Formula.Formula">
+                <Position x="1351" y="810" />
+              </GuiSettings>
+              <Properties>
+                <Configuration>
+                  <FormulaFields>
+                    <FormulaField expression="Trim(Replace([weapon], &quot;➤&quot;, &quot;&quot;))" field="weapon" size="254" type="V_WString" enabled="true" />
+                  </FormulaFields>
+                </Configuration>
+                <Annotation DisplayMode="0">
+                  <Name />
+                  <DefaultAnnotationText><![CDATA[weapon = Trim(Replace([weapon], "➤", ""))
+]]></DefaultAnnotationText>
+                  <Left value="False" />
+                </Annotation>
+              </Properties>
+              <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxFormula" />
+            </Node>
+            <Node ToolID="73">
+              <GuiSettings Plugin="AlteryxBasePluginsGui.RecordID.RecordID">
+                <Position x="1542" y="822" />
+              </GuiSettings>
+              <Properties>
+                <Configuration>
+                  <FieldName>weapon_id</FieldName>
+                  <StartValue>1</StartValue>
+                  <FieldType>Int32</FieldType>
+                  <FieldSize>6</FieldSize>
+                  <Position>0</Position>
+                  <GroupFields orderChanged="False" />
+                </Configuration>
+                <Annotation DisplayMode="0">
+                  <Name />
+                  <DefaultAnnotationText />
+                  <Left value="False" />
+                </Annotation>
+              </Properties>
+              <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxRecordID" />
+            </Node>
+          </ChildNodes>
+        </Node>
+        <Node ToolID="41">
+          <GuiSettings Plugin="AlteryxGuiToolkit.ToolContainer.ToolContainer">
+            <Position x="2070" y="702" width="595" height="165" />
+          </GuiSettings>
+          <Properties>
+            <Configuration>
+              <Caption>Making Weapons Keyword Table</Caption>
+              <Style TextColor="#314c4a" FillColor="#ecf2f2" BorderColor="#314c4a" Transparency="25" Margin="25" />
+              <Disabled value="False" />
+              <Folded value="False" />
+            </Configuration>
+            <Annotation DisplayMode="0">
+              <Name />
+              <AnnotationText>Making Weapons Keyword Table</AnnotationText>
+              <DefaultAnnotationText />
+              <Left value="False" />
+            </Annotation>
+          </Properties>
+          <ChildNodes>
+            <Node ToolID="26">
+              <GuiSettings Plugin="AlteryxBasePluginsGui.TextToColumns.TextToColumns">
+                <Position x="2323" y="751" />
+              </GuiSettings>
+              <Properties>
+                <Configuration>
+                  <Field>keywords</Field>
+                  <Delimeters value="," />
+                  <NumFields value="3" />
+                  <Mode value="Rows" />
+                  <Flags value="0" />
+                </Configuration>
+                <Annotation DisplayMode="0">
+                  <Name />
+                  <DefaultAnnotationText />
+                  <Left value="False" />
+                </Annotation>
+              </Properties>
+              <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxTextToColumns" />
+            </Node>
+            <Node ToolID="27">
+              <GuiSettings Plugin="AlteryxBasePluginsGui.AlteryxSelect.AlteryxSelect">
+                <Position x="2179" y="751" />
+              </GuiSettings>
+              <Properties>
+                <Configuration>
+                  <OrderChanged value="False" />
+                  <CommaDecimal value="False" />
+                  <SelectFields>
+                    <SelectField field="weapon_id" selected="True" />
+                    <SelectField field="weapon" selected="True" />
+                    <SelectField field="keywords" selected="True" />
+                    <SelectField field="*Unknown" selected="False" />
+                  </SelectFields>
+                </Configuration>
+                <Annotation DisplayMode="0">
+                  <Name />
+                  <DefaultAnnotationText />
+                  <Left value="False" />
+                </Annotation>
+              </Properties>
+              <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxSelect" />
+            </Node>
+            <Node ToolID="39">
+              <GuiSettings Plugin="AlteryxBasePluginsGui.DataCleansePro.DataCleansePro">
+                <Position x="2443" y="751" />
+              </GuiSettings>
+              <Properties>
+                <Configuration>
+                  <RemoveNullRows value="False" />
+                  <RemoveNullColumns value="False" />
+                  <RemoveTabsLineBreaksAndDuplicates value="False" />
+                  <RemoveLeadingAndTrailingWhitespace value="True" />
+                  <RemoveAllWhitespaces value="False" />
+                  <RemoveHTMLTags value="False" />
+                  <RemoveInvisibleCharacters value="False" />
+                  <Fields>
+                    <Field value="weapon" selected="True" />
+                    <Field value="keywords" selected="True" />
+                    <Field value="weapon_id" selected="True" />
+                    <Field value="*Unknown" selected="True" />
+                  </Fields>
+                  <RemoveLetters value="False" />
+                  <RemoveNumbers value="False" />
+                  <RemovePunctuation value="False" />
+                  <Letters value="" />
+                  <Numbers value="" />
+                  <Punctuations value="" />
+                  <Exceptions value="" />
+                  <Checkbox_ReplaceStringColumns value="False" />
+                  <Checkbox_ReplaceNumericColumns value="False" />
+                  <radioButton_ReplaceNullwithBlanks value="True" />
+                  <radioButton_ReplaceBlankswithNulls value="False" />
+                  <radioButton_ReplaceNullwithZero value="True" />
+                  <radioButton_ReplaceZerowithNulls value="False" />
+                  <ReplaceWithBlanks value="False" />
+                  <ReplaceWithZero value="False" />
+                  <CheckBox_ModifyCase value="False" />
+                  <ModifyCase value="none" />
+                </Configuration>
+                <Annotation DisplayMode="0">
+                  <Name />
+                  <DefaultAnnotationText />
+                  <Left value="False" />
+                </Annotation>
+              </Properties>
+              <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxDataCleanse" />
+            </Node>
+            <Node ToolID="40">
+              <GuiSettings Plugin="AlteryxBasePluginsGui.DbFileOutput.DbFileOutput">
+                <Position x="2539" y="751" />
+              </GuiSettings>
+              <Properties>
+                <Configuration>
+                  <File MaxRecords="" FileFormat="0">G:\.shortcut-targets-by-id\0B_IJ_tfFjCcLcS1NZ0tCdV9RNlU\010. Data School\DS60\ALEXANDER\Alteryx\40k data\weapons_keywords.csv</File>
+                  <Passwords />
+                  <Disable>False</Disable>
+                  <FormatSpecificOptions>
+                    <LineEndStyle>CRLF</LineEndStyle>
+                    <Delimeter>,</Delimeter>
+                    <ForceQuotes>False</ForceQuotes>
+                    <HeaderRow>True</HeaderRow>
+                    <CodePage>65001</CodePage>
+                    <WriteBOM>True</WriteBOM>
+                    <SuppressBlankFile>False</SuppressBlankFile>
+                  </FormatSpecificOptions>
+                  <MultiFile value="False" />
+                </Configuration>
+                <Annotation DisplayMode="0">
+                  <Name />
+                  <DefaultAnnotationText>weapons_keywords.csv</DefaultAnnotationText>
+                  <Left value="False" />
+                </Annotation>
+              </Properties>
+              <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxDbFileOutput" />
+            </Node>
+            <Node ToolID="35">
+              <GuiSettings Plugin="AlteryxBasePluginsGui.Unique.Unique">
+                <Position x="2095" y="751" />
+              </GuiSettings>
+              <Properties>
+                <Configuration>
+                  <UniqueFields>
+                    <Field field="weapon_id" />
+                  </UniqueFields>
+                </Configuration>
+                <Annotation DisplayMode="0">
+                  <Name />
+                  <DefaultAnnotationText />
+                  <Left value="False" />
+                </Annotation>
+              </Properties>
+              <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxUnique" />
+            </Node>
+          </ChildNodes>
+        </Node>
+        <Node ToolID="32">
+          <GuiSettings Plugin="AlteryxGuiToolkit.ToolContainer.ToolContainer">
+            <Position x="918" y="750" width="305" height="164" />
+          </GuiSettings>
+          <Properties>
+            <Configuration>
+              <Caption>Deduplication and removing legacy units</Caption>
+              <Style TextColor="#314c4a" FillColor="#ecf2f2" BorderColor="#314c4a" Transparency="25" Margin="25" />
+              <Disabled value="False" />
+              <Folded value="False" />
+            </Configuration>
+            <Annotation DisplayMode="0">
+              <Name />
+              <AnnotationText>Deduplication and removing legacy units</AnnotationText>
+              <DefaultAnnotationText />
+              <Left value="False" />
+            </Annotation>
+          </Properties>
+          <ChildNodes>
+            <Node ToolID="30">
+              <GuiSettings Plugin="AlteryxBasePluginsGui.Unique.Unique">
+                <Position x="943" y="799" />
+              </GuiSettings>
+              <Properties>
+                <Configuration>
+                  <UniqueFields>
+                    <Field field="unit_id" />
+                    <Field field="unit" />
+                    <Field field="weapon" />
+                    <Field field="type" />
+                    <Field field="range" />
+                    <Field field="A" />
+                    <Field field="skill" />
+                    <Field field="S" />
+                    <Field field="AP" />
+                    <Field field="D" />
+                    <Field field="keywords" />
+                  </UniqueFields>
+                </Configuration>
+                <Annotation DisplayMode="0">
+                  <Name />
+                  <DefaultAnnotationText />
+                  <Left value="False" />
+                </Annotation>
+              </Properties>
+              <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxUnique" />
+            </Node>
+            <Node ToolID="31">
+              <GuiSettings Plugin="AlteryxBasePluginsGui.Filter.Filter">
+                <Position x="1063" y="799" />
+              </GuiSettings>
+              <Properties>
+                <Configuration>
+                  <Mode>Simple</Mode>
+                  <Simple>
+                    <Operator>Contains</Operator>
+                    <Field>unit</Field>
+                    <Operands>
+                      <IgnoreTimeInDateTime>True</IgnoreTimeInDateTime>
+                      <DateType>fixed</DateType>
+                      <PeriodDate>2026-12-12 16:49:59</PeriodDate>
+                      <PeriodType>
+                      </PeriodType>
+                      <PeriodCount>0</PeriodCount>
+                      <Operand>Legends</Operand>
+                      <StartDate>2026-12-12 16:49:59</StartDate>
+                      <EndDate>2026-12-12 16:49:59</EndDate>
+                    </Operands>
+                  </Simple>
+                </Configuration>
+                <Annotation DisplayMode="0">
+                  <Name />
+                  <DefaultAnnotationText>Contains([unit],"Legends")</DefaultAnnotationText>
+                  <Left value="False" />
+                </Annotation>
+              </Properties>
+              <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxFilter" />
+            </Node>
+          </ChildNodes>
+        </Node>
+        <Node ToolID="57">
+          <GuiSettings Plugin="AlteryxGuiToolkit.ToolContainer.ToolContainer">
+            <Position x="1746" y="941" width="1185" height="329" />
+          </GuiSettings>
+          <Properties>
+            <Configuration>
+              <Caption>Weapons table</Caption>
+              <Style TextColor="#314c4a" FillColor="#ecf2f2" BorderColor="#314c4a" Transparency="25" Margin="25" />
+              <Disabled value="False" />
+              <Folded value="False" />
+            </Configuration>
+            <Annotation DisplayMode="0">
+              <Name />
+              <AnnotationText>Weapons table</AnnotationText>
+              <DefaultAnnotationText />
+              <Left value="False" />
+            </Annotation>
+          </Properties>
+          <ChildNodes>
+            <Node ToolID="42">
+              <GuiSettings Plugin="AlteryxBasePluginsGui.MultiFieldFormula.MultiFieldFormula">
+                <Position x="1999" y="1039" />
+              </GuiSettings>
+              <Properties>
+                <Configuration>
+                  <FieldType>Text</FieldType>
+                  <Fields orderChanged="False">
+                    <Field name="skill" />
+                    <Field name="armour_penetration" />
+                    <Field name="range" />
+                    <Field name="unit_id" selected="False" />
+                    <Field name="unit" selected="False" />
+                    <Field name="weapon" selected="False" />
+                    <Field name="type" selected="False" />
+                    <Field name="range_inches" selected="False" />
+                    <Field name="attacks" selected="False" />
+                    <Field name="strength" selected="False" />
+                    <Field name="damage" selected="False" />
+                    <Field name="*Unknown" selected="False" />
+                  </Fields>
+                  <CopyOutput value="False" />
+                  <Expression>TRIM(REGEX_Replace([_CurrentField_], "[^0-9]", ""))</Expression>
+                  <ChangeFieldType value="True" />
+                  <OutputFieldType type="Int32" size="4" scale="1" />
+                </Configuration>
+                <Annotation DisplayMode="0">
+                  <Name />
+                  <DefaultAnnotationText>TRIM(REGEX_Replace([_CurrentField_], "[^0-9]", ""))</DefaultAnnotationText>
+                  <Left value="False" />
+                </Annotation>
+              </Properties>
+              <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxMultiFieldFormula" />
+            </Node>
+            <Node ToolID="54">
+              <GuiSettings Plugin="AlteryxBasePluginsGui.DbFileOutput.DbFileOutput">
+                <Position x="2803" y="1039" />
+              </GuiSettings>
+              <Properties>
+                <Configuration>
+                  <File MaxRecords="" FileFormat="0">G:\.shortcut-targets-by-id\0B_IJ_tfFjCcLcS1NZ0tCdV9RNlU\010. Data School\DS60\ALEXANDER\Alteryx\40k data\weapons_table.csv</File>
+                  <Passwords />
+                  <Disable>False</Disable>
+                  <FormatSpecificOptions>
+                    <LineEndStyle>CRLF</LineEndStyle>
+                    <Delimeter>,</Delimeter>
+                    <ForceQuotes>False</ForceQuotes>
+                    <HeaderRow>True</HeaderRow>
+                    <CodePage>65001</CodePage>
+                    <WriteBOM>True</WriteBOM>
+                    <SuppressBlankFile>False</SuppressBlankFile>
+                  </FormatSpecificOptions>
+                  <MultiFile value="False" />
+                </Configuration>
+                <Annotation DisplayMode="0">
+                  <Name />
+                  <DefaultAnnotationText>weapons_table.csv</DefaultAnnotationText>
+                  <Left value="False" />
+                </Annotation>
+              </Properties>
+              <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxDbFileOutput" />
+            </Node>
+            <Node ToolID="51">
+              <GuiSettings Plugin="AlteryxBasePluginsGui.DataCleansePro.DataCleansePro">
+                <Position x="1771" y="1039" />
+              </GuiSettings>
+              <Properties>
+                <Configuration>
+                  <RemoveNullRows value="False" />
+                  <RemoveNullColumns value="False" />
+                  <RemoveTabsLineBreaksAndDuplicates value="False" />
+                  <RemoveLeadingAndTrailingWhitespace value="True" />
+                  <RemoveAllWhitespaces value="False" />
+                  <RemoveHTMLTags value="False" />
+                  <RemoveInvisibleCharacters value="False" />
+                  <Fields>
+                    <Field value="unit_id" selected="True" />
+                    <Field value="unit" selected="True" />
+                    <Field value="weapon" selected="True" />
+                    <Field value="type" selected="True" />
+                    <Field value="range" selected="True" />
+                    <Field value="A" selected="True" />
+                    <Field value="skill" selected="True" />
+                    <Field value="S" selected="True" />
+                    <Field value="AP" selected="True" />
+                    <Field value="D" selected="True" />
+                    <Field value="keywords" selected="True" />
+                    <Field value="weapon_id" selected="True" />
+                    <Field value="*Unknown" selected="True" />
+                  </Fields>
+                  <RemoveLetters value="False" />
+                  <RemoveNumbers value="False" />
+                  <RemovePunctuation value="False" />
+                  <Letters value="" />
+                  <Numbers value="" />
+                  <Punctuations value="" />
+                  <Exceptions value="" />
+                  <Checkbox_ReplaceStringColumns value="False" />
+                  <Checkbox_ReplaceNumericColumns value="False" />
+                  <radioButton_ReplaceNullwithBlanks value="True" />
+                  <radioButton_ReplaceBlankswithNulls value="False" />
+                  <radioButton_ReplaceNullwithZero value="True" />
+                  <radioButton_ReplaceZerowithNulls value="False" />
+                  <ReplaceWithBlanks value="False" />
+                  <ReplaceWithZero value="False" />
+                  <CheckBox_ModifyCase value="False" />
+                  <ModifyCase value="none" />
+                </Configuration>
+                <Annotation DisplayMode="0">
+                  <Name />
+                  <DefaultAnnotationText />
+                  <Left value="False" />
+                </Annotation>
+              </Properties>
+              <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxDataCleanse" />
+            </Node>
+            <Node ToolID="38">
+              <GuiSettings Plugin="AlteryxBasePluginsGui.AlteryxSelect.AlteryxSelect">
+                <Position x="1879" y="1039" />
+              </GuiSettings>
+              <Properties>
+                <Configuration>
+                  <OrderChanged value="False" />
+                  <CommaDecimal value="False" />
+                  <SelectFields>
+                    <SelectField field="unit_id" selected="True" />
+                    <SelectField field="unit" selected="True" />
+                    <SelectField field="weapon" selected="True" />
+                    <SelectField field="type" selected="True" />
+                    <SelectField field="range" selected="True" rename="range_inches" />
+                    <SelectField field="A" selected="True" rename="attacks" />
+                    <SelectField field="skill" selected="True" />
+                    <SelectField field="S" selected="True" rename="strength" />
+                    <SelectField field="AP" selected="True" rename="armour_penetration" />
+                    <SelectField field="D" selected="True" rename="damage" />
+                    <SelectField field="weapon_id" selected="True" />
+                    <SelectField field="*Unknown" selected="False" />
+                  </SelectFields>
+                </Configuration>
+                <Annotation DisplayMode="0">
+                  <Name />
+                  <DefaultAnnotationText />
+                  <Left value="False" />
+                </Annotation>
+              </Properties>
+              <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxSelect" />
+            </Node>
+            <Node ToolID="55">
+              <GuiSettings Plugin="AlteryxGuiToolkit.ToolContainer.ToolContainer">
+                <Position x="2430" y="990" width="301" height="240" />
+              </GuiSettings>
+              <Properties>
+                <Configuration>
+                  <Caption>attack stats</Caption>
+                  <Style TextColor="#314c4a" FillColor="#ecf2f2" BorderColor="#314c4a" Transparency="25" Margin="25" />
+                  <Disabled value="True" />
+                  <Folded value="False" />
+                </Configuration>
+                <Annotation DisplayMode="0">
+                  <Name />
+                  <AnnotationText>attack stats</AnnotationText>
+                  <DefaultAnnotationText />
+                  <Left value="False" />
+                </Annotation>
+              </Properties>
+              <ChildNodes>
+                <Node ToolID="49">
+                  <GuiSettings Plugin="AlteryxBasePluginsGui.AlteryxSelect.AlteryxSelect">
+                    <Position x="2647" y="1039" />
+                  </GuiSettings>
+                  <Properties>
+                    <Configuration>
+                      <OrderChanged value="False" />
+                      <CommaDecimal value="False" />
+                      <SelectFields>
+                        <SelectField field="unit_id" selected="True" />
+                        <SelectField field="unit" selected="True" rename="unit_name" />
+                        <SelectField field="weapon" selected="True" />
+                        <SelectField field="type" selected="True" />
+                        <SelectField field="range_inches" selected="True" />
+                        <SelectField field="attacks" selected="True" />
+                        <SelectField field="skill" selected="True" />
+                        <SelectField field="strength" selected="True" />
+                        <SelectField field="armour_penetration" selected="True" />
+                        <SelectField field="damage" selected="True" />
+                        <SelectField field="weapon_id" selected="True" />
+                        <SelectField field="damage_min" selected="True" />
+                        <SelectField field="damage_max" selected="True" />
+                        <SelectField field="damage_avg" selected="True" />
+                        <SelectField field="attacks_min" selected="True" />
+                        <SelectField field="attacks_max" selected="True" />
+                        <SelectField field="attacks_avg" selected="True" />
+                        <SelectField field="dice_text" selected="False" rename="attacks" />
+                        <SelectField field="*Unknown" selected="False" />
+                      </SelectFields>
+                    </Configuration>
+                    <Annotation DisplayMode="0">
+                      <Name />
+                      <DefaultAnnotationText />
+                      <Left value="False" />
+                    </Annotation>
+                  </Properties>
+                  <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxSelect" />
+                </Node>
+                <Node ToolID="47">
+                  <GuiSettings Plugin="AlteryxBasePluginsGui.Formula.Formula">
+                    <Position x="2455" y="1039" />
+                  </GuiSettings>
+                  <Properties>
+                    <Configuration>
+                      <FormulaFields>
+                        <FormulaField expression="Trim(Uppercase([attacks]))" field="attacks" size="254" type="V_WString" enabled="true" />
+                        <FormulaField expression="REGEX_Match([attacks], &quot;^\d*D\d+(\+\d+)?$&quot;)" field="is_dice" size="1" type="Bool" enabled="true" />
+                        <FormulaField expression="REGEX_Match([attacks], &quot;^\d+$&quot;)" field="is_plain" size="1" type="Bool" enabled="true" />
+                        <FormulaField expression="IIF([is_dice],&#xA;  IIF(REGEX_Replace([attacks], &quot;^(\d*)D.*$&quot;, &quot;$1&quot;) = &quot;&quot;, 1,&#xA;      ToNumber(REGEX_Replace([attacks], &quot;^(\d*)D.*$&quot;, &quot;$1&quot;))),&#xA;  Null())" field="dice_count" size="4" type="Float" enabled="true" />
+                        <FormulaField expression="IIF([is_dice], ToNumber(REGEX_Replace([attacks], &quot;^\d*D(\d+).*$&quot;, &quot;$1&quot;)), Null())" field="dice_sides" size="4" type="Float" enabled="true" />
+                        <FormulaField expression="IIF([is_dice],&#xA;  IIF(Contains([attacks], &quot;+&quot;),&#xA;      ToNumber(REGEX_Replace([attacks], &quot;^.*\+(\d+)$&quot;, &quot;$1&quot;)), 0),&#xA;  Null())" field="dice_bonus" size="4" type="Float" enabled="true" />
+                      </FormulaFields>
+                    </Configuration>
+                    <Annotation DisplayMode="0">
+                      <Name />
+                      <DefaultAnnotationText>attacks = Trim(Uppercase([attacks]))
+is_dice = REGEX_Match([attacks], "^\d*D\d+(...</DefaultAnnotationText>
+                      <Left value="False" />
+                    </Annotation>
+                  </Properties>
+                  <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxFormula" />
+                </Node>
+                <Node ToolID="48">
+                  <GuiSettings Plugin="AlteryxBasePluginsGui.Formula.Formula">
+                    <Position x="2551" y="1039" />
+                  </GuiSettings>
+                  <Properties>
+                    <Configuration>
+                      <FormulaFields>
+                        <FormulaField expression="IIF([is_plain], ToNumber([attacks]),&#xA;  IIF([is_dice], [dice_count] + [dice_bonus], Null()))" field="attacks_min" size="1073741823" type="V_WString" enabled="true" />
+                        <FormulaField expression="IIF([is_plain], ToNumber([attacks]),&#xA;  IIF([is_dice], [dice_count] * [dice_sides] + [dice_bonus], Null()))" field="attacks_max" size="1073741823" type="V_WString" enabled="true" />
+                        <FormulaField expression="IIF([is_plain], ToNumber([attacks]),&#xA;  IIF([is_dice], [dice_count] * ([dice_sides] + 1) / 2 + [dice_bonus], Null()))" field="attacks_avg" size="1073741823" type="V_WString" enabled="true" />
+                      </FormulaFields>
+                    </Configuration>
+                    <Annotation DisplayMode="0">
+                      <Name />
+                      <DefaultAnnotationText>attacks_min = IIF([is_plain], ToNumber([attacks]),
+  IIF([is_dice], [dice_count]...</DefaultAnnotationText>
+                      <Left value="False" />
+                    </Annotation>
+                  </Properties>
+                  <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxFormula" />
+                </Node>
+              </ChildNodes>
+            </Node>
+            <Node ToolID="56">
+              <GuiSettings Plugin="AlteryxGuiToolkit.ToolContainer.ToolContainer">
+                <Position x="2082" y="990" width="301" height="255" />
+              </GuiSettings>
+              <Properties>
+                <Configuration>
+                  <Caption>damage stats</Caption>
+                  <Style TextColor="#314c4a" FillColor="#ecf2f2" BorderColor="#314c4a" Transparency="25" Margin="25" />
+                  <Disabled value="True" />
+                  <Folded value="False" />
+                </Configuration>
+                <Annotation DisplayMode="0">
+                  <Name />
+                  <AnnotationText>damage stats</AnnotationText>
+                  <DefaultAnnotationText />
+                  <Left value="False" />
+                </Annotation>
+              </Properties>
+              <ChildNodes>
+                <Node ToolID="46">
+                  <GuiSettings Plugin="AlteryxBasePluginsGui.AlteryxSelect.AlteryxSelect">
+                    <Position x="2299" y="1039" />
+                  </GuiSettings>
+                  <Properties>
+                    <Configuration>
+                      <OrderChanged value="False" />
+                      <CommaDecimal value="False" />
+                      <SelectFields>
+                        <SelectField field="is_dice" selected="False" />
+                        <SelectField field="is_plain" selected="False" />
+                        <SelectField field="dice_count" selected="False" />
+                        <SelectField field="dice_sides" selected="False" />
+                        <SelectField field="dice_bonus" selected="False" />
+                        <SelectField field="dice_text" selected="True" rename="damage" />
+                        <SelectField field="*Unknown" selected="True" />
+                      </SelectFields>
+                    </Configuration>
+                    <Annotation DisplayMode="0">
+                      <Name />
+                      <DefaultAnnotationText />
+                      <Left value="False" />
+                    </Annotation>
+                  </Properties>
+                  <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxSelect" />
+                </Node>
+                <Node ToolID="45">
+                  <GuiSettings Plugin="AlteryxBasePluginsGui.Formula.Formula">
+                    <Position x="2215" y="1051" />
+                  </GuiSettings>
+                  <Properties>
+                    <Configuration>
+                      <FormulaFields>
+                        <FormulaField expression="IIF([is_plain], ToNumber([damage]),&#xA;  IIF([is_dice], [dice_count] + [dice_bonus], Null()))" field="damage_min" size="4" type="Float" enabled="true" />
+                        <FormulaField expression="IIF([is_plain], ToNumber([damage]),&#xA;  IIF([is_dice], [dice_count] * [dice_sides] + [dice_bonus], Null()))" field="damage_max" size="4" type="Float" enabled="true" />
+                        <FormulaField expression="IIF([is_plain], ToNumber([damage]),&#xA;  IIF([is_dice], [dice_count] * ([dice_sides] + 1) / 2 + [dice_bonus], Null()))" field="damage_avg" size="4" type="Float" enabled="true" />
+                      </FormulaFields>
+                    </Configuration>
+                    <Annotation DisplayMode="0">
+                      <Name />
+                      <DefaultAnnotationText>damage_min = IIF([is_plain], ToNumber([damage]),
+  IIF([is_dice], [dice_count] +...</DefaultAnnotationText>
+                      <Left value="False" />
+                    </Annotation>
+                  </Properties>
+                  <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxFormula" />
+                </Node>
+                <Node ToolID="44">
+                  <GuiSettings Plugin="AlteryxBasePluginsGui.Formula.Formula">
+                    <Position x="2107" y="1039" />
+                  </GuiSettings>
+                  <Properties>
+                    <Configuration>
+                      <FormulaFields>
+                        <FormulaField expression="REGEX_Match([damage], &quot;^\d*D\d+(\+\d+)?$&quot;)" field="is_dice" size="1" type="Bool" enabled="true" />
+                        <FormulaField expression="REGEX_Match([damage], &quot;^\d+$&quot;)" field="is_plain" size="1" type="Bool" enabled="true" />
+                        <FormulaField expression="IIF([is_dice],&#xA;  IIF(REGEX_Replace([damage], &quot;^(\d*)D.*$&quot;, &quot;$1&quot;) = &quot;&quot;, 1,&#xA;      ToNumber(REGEX_Replace([damage], &quot;^(\d*)D.*$&quot;, &quot;$1&quot;))),&#xA;  Null())" field="dice_count" size="4" type="Float" enabled="true" />
+                        <FormulaField expression="IIF([is_dice], ToNumber(REGEX_Replace([damage], &quot;^\d*D(\d+).*$&quot;, &quot;$1&quot;)), Null())" field="dice_sides" size="4" type="Float" enabled="true" />
+                        <FormulaField expression="IIF([is_dice],&#xA;  IIF(Contains([damage], &quot;+&quot;),&#xA;      ToNumber(REGEX_Replace([damage], &quot;^.*\+(\d+)$&quot;, &quot;$1&quot;)), 0),&#xA;  Null())" field="dice_bonus" size="4" type="Float" enabled="true" />
+                      </FormulaFields>
+                    </Configuration>
+                    <Annotation DisplayMode="0">
+                      <Name />
+                      <DefaultAnnotationText>is_dice = REGEX_Match([damage], "^\d*D\d+(\+\d+)?$")
+is_plain = REGEX_Match([dam...</DefaultAnnotationText>
+                      <Left value="False" />
+                    </Annotation>
+                  </Properties>
+                  <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxFormula" />
+                </Node>
+              </ChildNodes>
+            </Node>
+          </ChildNodes>
+        </Node>
+      </ChildNodes>
+    </Node>
+    <Node ToolID="72">
+      <GuiSettings Plugin="AlteryxGuiToolkit.ToolContainer.ToolContainer">
+        <Position x="918" y="1770" width="671" height="221" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <Caption>keywords table</Caption>
+          <Style TextColor="#314c4a" FillColor="#ecf2f2" BorderColor="#314c4a" Transparency="25" Margin="25" />
+          <Disabled value="True" />
+          <Folded value="False" />
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <AnnotationText>keywords table</AnnotationText>
+          <DefaultAnnotationText />
+          <Left value="False" />
+        </Annotation>
+      </Properties>
+      <ChildNodes>
+        <Node ToolID="66">
+          <GuiSettings Plugin="AlteryxBasePluginsGui.DbFileInput.DbFileInput">
+            <Position x="943" y="1891" />
+          </GuiSettings>
+          <Properties>
+            <Configuration>
+              <Passwords />
+              <File OutputFileName="" RecordLimit="" SearchSubDirs="False" FileFormat="0">C:\Users\AlexanderMackay-Smit\Downloads\keywords.csv</File>
+              <FormatSpecificOptions>
+                <CodePage>65001</CodePage>
+                <Delimeter>,</Delimeter>
+                <IgnoreErrors>False</IgnoreErrors>
+                <FieldLen>254</FieldLen>
+                <AllowShareWrite>False</AllowShareWrite>
+                <HeaderRow>True</HeaderRow>
+                <IgnoreQuotes>DoubleQuotes</IgnoreQuotes>
+                <ImportLine>1</ImportLine>
+              </FormatSpecificOptions>
+            </Configuration>
+            <Annotation DisplayMode="0">
+              <Name />
+              <DefaultAnnotationText>keywords.csv</DefaultAnnotationText>
+              <Left value="False" />
+            </Annotation>
+            <MetaInfo connection="Output">
+              <RecordInfo>
+                <Field name="unit_id" size="254" source="File: C:\Users\AlexanderMackay-Smit\Downloads\keywords.csv" type="V_WString" />
+                <Field name="unit" size="254" source="File: C:\Users\AlexanderMackay-Smit\Downloads\keywords.csv" type="V_WString" />
+                <Field name="keyword" size="254" source="File: C:\Users\AlexanderMackay-Smit\Downloads\keywords.csv" type="V_WString" />
+                <Field name="primary" size="254" source="File: C:\Users\AlexanderMackay-Smit\Downloads\keywords.csv" type="V_WString" />
+              </RecordInfo>
+            </MetaInfo>
+          </Properties>
+          <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxDbFileInput" />
+        </Node>
+        <Node ToolID="67">
+          <GuiSettings Plugin="AlteryxBasePluginsGui.BrowseV2.BrowseV2">
+            <Position x="943" y="1819" />
+          </GuiSettings>
+          <Properties>
+            <Configuration>
+              <Layout>
+                <View1>
+                  <Hints>
+                    <Table />
+                  </Hints>
+                </View1>
+              </Layout>
+              <TempFile>C:\Users\ALEXAN~1\AppData\Local\Temp\Alteryx\Engine_42016_0543a8b3cbe94abeb59362661ea22a44_\Engine_42016_a75f5284113f46bd936bcc47fb55cfca~.yxdb</TempFile>
+            </Configuration>
+            <Annotation DisplayMode="0">
+              <Name />
+              <DefaultAnnotationText />
+              <Left value="False" />
+            </Annotation>
+          </Properties>
+          <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxBrowseV2" />
+        </Node>
+        <Node ToolID="68">
+          <GuiSettings Plugin="AlteryxBasePluginsGui.AlteryxSelect.AlteryxSelect">
+            <Position x="1063" y="1891" />
+          </GuiSettings>
+          <Properties>
+            <Configuration>
+              <OrderChanged value="False" />
+              <CommaDecimal value="False" />
+              <SelectFields>
+                <SelectField field="unit_id" selected="True" />
+                <SelectField field="unit" selected="True" rename="unit_name" />
+                <SelectField field="keyword" selected="True" />
+                <SelectField field="primary" selected="True" rename="is_primary" />
+                <SelectField field="*Unknown" selected="False" />
+              </SelectFields>
+            </Configuration>
+            <Annotation DisplayMode="0">
+              <Name />
+              <DefaultAnnotationText />
+              <Left value="False" />
+            </Annotation>
+          </Properties>
+          <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxSelect" />
+        </Node>
+        <Node ToolID="69">
+          <GuiSettings Plugin="AlteryxBasePluginsGui.Unique.Unique">
+            <Position x="1183" y="1891" />
+          </GuiSettings>
+          <Properties>
+            <Configuration>
+              <UniqueFields>
+                <Field field="unit_id" />
+                <Field field="unit_name" />
+                <Field field="keyword" />
+                <Field field="is_primary" />
+              </UniqueFields>
+            </Configuration>
+            <Annotation DisplayMode="0">
+              <Name />
+              <DefaultAnnotationText />
+              <Left value="False" />
+            </Annotation>
+          </Properties>
+          <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxUnique" />
+        </Node>
+        <Node ToolID="70">
+          <GuiSettings Plugin="AlteryxBasePluginsGui.DataCleansePro.DataCleansePro">
+            <Position x="1327" y="1879" />
+          </GuiSettings>
+          <Properties>
+            <Configuration>
+              <RemoveNullRows value="False" />
+              <RemoveNullColumns value="False" />
+              <RemoveTabsLineBreaksAndDuplicates value="False" />
+              <RemoveLeadingAndTrailingWhitespace value="True" />
+              <RemoveAllWhitespaces value="False" />
+              <RemoveHTMLTags value="False" />
+              <RemoveInvisibleCharacters value="False" />
+              <Fields>
+                <Field value="unit_id" selected="True" />
+                <Field value="unit_name" selected="True" />
+                <Field value="keyword" selected="True" />
+                <Field value="is_primary" selected="True" />
+                <Field value="*Unknown" selected="True" />
+              </Fields>
+              <RemoveLetters value="False" />
+              <RemoveNumbers value="False" />
+              <RemovePunctuation value="False" />
+              <Letters value="" />
+              <Numbers value="" />
+              <Punctuations value="" />
+              <Exceptions value="" />
+              <Checkbox_ReplaceStringColumns value="False" />
+              <Checkbox_ReplaceNumericColumns value="False" />
+              <radioButton_ReplaceNullwithBlanks value="True" />
+              <radioButton_ReplaceBlankswithNulls value="False" />
+              <radioButton_ReplaceNullwithZero value="True" />
+              <radioButton_ReplaceZerowithNulls value="False" />
+              <ReplaceWithBlanks value="False" />
+              <ReplaceWithZero value="False" />
+              <CheckBox_ModifyCase value="False" />
+              <ModifyCase value="none" />
+            </Configuration>
+            <Annotation DisplayMode="0">
+              <Name />
+              <DefaultAnnotationText />
+              <Left value="False" />
+            </Annotation>
+          </Properties>
+          <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxDataCleanse" />
+        </Node>
+        <Node ToolID="71">
+          <GuiSettings Plugin="AlteryxBasePluginsGui.DbFileOutput.DbFileOutput">
+            <Position x="1483" y="1879" />
+          </GuiSettings>
+          <Properties>
+            <Configuration>
+              <File MaxRecords="" FileFormat="0">G:\.shortcut-targets-by-id\0B_IJ_tfFjCcLcS1NZ0tCdV9RNlU\010. Data School\DS60\ALEXANDER\Alteryx\40k data\keywords.csv</File>
+              <Passwords />
+              <Disable>False</Disable>
+              <FormatSpecificOptions>
+                <LineEndStyle>CRLF</LineEndStyle>
+                <Delimeter>,</Delimeter>
+                <ForceQuotes>False</ForceQuotes>
+                <HeaderRow>True</HeaderRow>
+                <CodePage>65001</CodePage>
+                <WriteBOM>True</WriteBOM>
+                <SuppressBlankFile>False</SuppressBlankFile>
+              </FormatSpecificOptions>
+              <MultiFile value="False" />
+            </Configuration>
+            <Annotation DisplayMode="0">
+              <Name />
+              <DefaultAnnotationText>keywords.csv</DefaultAnnotationText>
+              <Left value="False" />
+            </Annotation>
+          </Properties>
+          <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxDbFileOutput" />
+        </Node>
+      </ChildNodes>
+    </Node>
+  </Nodes>
+  <Connections>
+    <Connection>
+      <Origin ToolID="1" Connection="Output" />
+      <Destination ToolID="2" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="1" Connection="Output" />
+      <Destination ToolID="9" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="4" Connection="Output" />
+      <Destination ToolID="7" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="7" Connection="Output" />
+      <Destination ToolID="8" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="7" Connection="Output" />
+      <Destination ToolID="11" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="9" Connection="False" />
+      <Destination ToolID="4" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="11" Connection="Output" />
+      <Destination ToolID="12" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="12" Connection="Output" />
+      <Destination ToolID="13" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="13" Connection="Output" />
+      <Destination ToolID="17" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="17" Connection="Output" />
+      <Destination ToolID="18" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="18" Connection="Output" />
+      <Destination ToolID="21" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="59" Connection="Output" />
+      <Destination ToolID="61" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="60" Connection="Output" />
+      <Destination ToolID="62" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="61" Connection="Unique" />
+      <Destination ToolID="60" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="62" Connection="Output" />
+      <Destination ToolID="63" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="63" Connection="Output" />
+      <Destination ToolID="64" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="24" Connection="Output" />
+      <Destination ToolID="25" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="24" Connection="Output" />
+      <Destination ToolID="30" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="36" Connection="Output" />
+      <Destination ToolID="73" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="37" Connection="Output" />
+      <Destination ToolID="36" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="73" Connection="Output" />
+      <Destination ToolID="51" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="73" Connection="Output" />
+      <Destination ToolID="35" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="26" Connection="Output" />
+      <Destination ToolID="39" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="27" Connection="Output" />
+      <Destination ToolID="26" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="39" Connection="Output" />
+      <Destination ToolID="40" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="35" Connection="Unique" />
+      <Destination ToolID="27" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="30" Connection="Unique" />
+      <Destination ToolID="31" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="31" Connection="False" />
+      <Destination ToolID="37" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="42" Connection="Output" />
+      <Destination ToolID="44" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="51" Connection="Output" />
+      <Destination ToolID="38" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="38" Connection="Output" />
+      <Destination ToolID="42" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="49" Connection="Output" />
+      <Destination ToolID="54" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="47" Connection="Output" />
+      <Destination ToolID="48" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="48" Connection="Output" />
+      <Destination ToolID="49" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="46" Connection="Output" />
+      <Destination ToolID="47" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="45" Connection="Output" />
+      <Destination ToolID="46" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="44" Connection="Output" />
+      <Destination ToolID="45" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="66" Connection="Output" />
+      <Destination ToolID="67" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="66" Connection="Output" />
+      <Destination ToolID="68" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="68" Connection="Output" />
+      <Destination ToolID="69" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="69" Connection="Unique" />
+      <Destination ToolID="70" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="70" Connection="Output" />
+      <Destination ToolID="71" Connection="Input" />
+    </Connection>
+  </Connections>
+  <Properties>
+    <Memory default="True" />
+    <GlobalRecordLimit value="0" />
+    <TempFiles default="True" />
+    <Annotation on="True" includeToolName="False" />
+    <ConvErrorLimit value="10" />
+    <ConvErrorLimit_Stop value="False" />
+    <CancelOnError value="False" />
+    <DisableBrowse value="False" />
+    <EnablePerformanceProfiling value="False" />
+    <RunWithE2 value="True" />
+    <DefaultTZ value="Local" />
+    <PredictiveToolsCodePage value="1252" />
+    <DisableAllOutput value="False" />
+    <ShowAllMacroMessages value="False" />
+    <ShowConnectionStatusIsOn value="True" />
+    <ShowConnectionStatusOnlyWhenRunning value="True" />
+    <ZoomLevel value="0" />
+    <LayoutType>Horizontal</LayoutType>
+    <IsTemplate value="False" />
+    <MetaInfo>
+      <NameIsFileName value="True" />
+      <Name>40k data cleaning</Name>
+      <Description />
+      <RootToolName />
+      <ToolVersion />
+      <ToolInDb value="False" />
+      <CategoryName />
+      <SearchTags />
+      <Author />
+      <Company />
+      <Copyright />
+      <DescriptionLink actual="" displayed="" />
+      <Example>
+        <Description />
+        <File />
+      </Example>
+      <WorkflowId value="8218ef7d-19b9-42e0-9069-460accddc8a8" />
+      <Telemetry>
+        <PreviousWorkflowId value="4aed9070-b625-4de1-9482-a18cfd51d068" />
+        <OriginWorkflowId value="4aed9070-b625-4de1-9482-a18cfd51d068" />
+      </Telemetry>
+      <PlatformWorkflowId value="" />
+    </MetaInfo>
+    <Events>
+      <Enabled value="True" />
+    </Events>
+  </Properties>
+</AlteryxDocument>

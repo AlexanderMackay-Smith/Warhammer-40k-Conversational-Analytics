@@ -1,0 +1,568 @@
+name: WH40K_STATS
+execute_as: OWNER
+tables:
+  - name: ABILITIES
+    description: The table contains records of unit abilities in a game. Each record represents a specific ability and includes details about the unit and the ability's category and description.
+    base_table:
+      database: TIL_PLAYGROUND
+      schema: WH40K
+      table: ABILITIES
+    dimensions:
+      - name: ABILITY_CATEGORY
+        synonyms:
+          - Ability Category
+        description: The type of ability that the unit possesses.
+        expr: ABILITY_CATEGORY
+        data_type: VARCHAR(16777216)
+        access_modifier: public_access
+        sample_values:
+          - Abilities
+          - Transport
+          - Primarch of the First Legion
+      - name: ABILITY_NAME
+        synonyms:
+          - Ability Name
+        description: The name of the ability associated with a unit. Use this to look up an ability or to list the abilities a unit has.
+        expr: ABILITY_NAME
+        data_type: VARCHAR(16777216)
+        access_modifier: public_access
+        sample_values:
+          - Implacable Vanguard
+          - Invulnerable Save
+          - Turbo Boost
+      - name: ABILITY_TEXT
+        synonyms:
+          - Ability Text
+        description: "Full rules text of an ability. Long text: select it only when the user names a specific ability and wants to know what it does. Always filter on ABILITY_NAME (case-insensitive), add UNIT if the user gives one, and return DISTINCT ABILITY_NAME and ABILITY_TEXT with LIMIT 5. Never filter or search on this column, and never include it when listing abilities or units."
+        expr: ABILITY_TEXT
+        data_type: VARCHAR(16777216)
+        access_modifier: public_access
+      - name: UNIT
+        synonyms:
+          - Unit
+        description: The unit to which the ability is assigned.
+        expr: UNIT
+        data_type: VARCHAR(16777216)
+        access_modifier: public_access
+        sample_values:
+          - Agamatus Custodians
+          - Knight Despoiler
+          - Aquilon Custodians
+      - name: UNIT_ID
+        synonyms:
+          - Unit Id
+        description: The unique identifier for the unit associated with the ability.
+        expr: UNIT_ID
+        data_type: VARCHAR(16777216)
+        access_modifier: public_access
+        sample_values:
+          - 00ab-41c4-cf52-4ad2
+          - 0119-8c04-435e-c782
+          - 01d2-1f35-606f-1664
+  - name: KEYWORDS
+    description: "The table contains records of keywords associated with units. Each record represents a single keyword and includes details about its relationship to a unit, including whether it is a primary keyword."
+    base_table:
+      database: TIL_PLAYGROUND
+      schema: WH40K
+      table: KEYWORDS
+    dimensions:
+      - name: IS_PRIMARY
+        synonyms:
+          - Is Primary
+        description: Indicates whether the keyword is a primary keyword for the unit.
+        expr: IS_PRIMARY
+        data_type: BOOLEAN
+        access_modifier: public_access
+        sample_values:
+          - "0"
+          - "1"
+      - name: KEYWORD
+        synonyms:
+          - Keyword
+        description: The specific keyword associated with a unit.
+        expr: KEYWORD
+        data_type: VARCHAR(16777216)
+        access_modifier: public_access
+        sample_values:
+          - Agamatus Custodieans
+          - "Faction: Adeptus Custodes"
+          - Fly
+      - name: UNIT_ID
+        synonyms:
+          - Unit Id (Keywords)
+        description: The unique identifier for the unit associated with the keyword.
+        expr: UNIT_ID
+        data_type: VARCHAR(16777216)
+        access_modifier: public_access
+        sample_values:
+          - 00ab-41c4-cf52-4ad2
+          - 0119-8c04-435e-c782
+          - 0294-61a4-c6ed-b2e8
+      - name: UNIT_NAME
+        synonyms:
+          - Unit Name (Keywords)
+        description: The name of the unit associated with the keyword.
+        expr: UNIT_NAME
+        data_type: VARCHAR(16777216)
+        access_modifier: public_access
+        sample_values:
+          - Agamatus Custodians
+          - Knight Despoiler
+          - World Eaters Daemon Prince with wings
+  - name: UNITS
+    description: "The table contains records of units in a game universe. Each record represents a single unit and includes details about its characteristics, abilities, and affiliations."
+    base_table:
+      database: TIL_PLAYGROUND
+      schema: WH40K
+      table: UNITS
+    primary_key:
+      columns:
+        - UNIT_ID
+    dimensions:
+      - name: ALLEGIANCE
+        synonyms:
+          - Allegiance
+        description: The allegiance or loyalty of the unit within the game's lore.
+        expr: ALLEGIANCE
+        data_type: VARCHAR(16777216)
+        access_modifier: public_access
+        sample_values:
+          - Xenos
+          - Chaos
+          - Imperium
+      - name: CHAPTER
+        synonyms:
+          - Chapter
+        description: The specific chapter or sub-group to which the unit belongs.
+        expr: CHAPTER
+        data_type: VARCHAR(16777216)
+        access_modifier: public_access
+        sample_values:
+          - Black Templars
+          - Blood Angels
+      - name: ENTRY_TYPE
+        synonyms:
+          - Entry Type
+        description: The type of entry or classification of the unit in the game.
+        expr: ENTRY_TYPE
+        data_type: VARCHAR(16777216)
+        access_modifier: public_access
+        sample_values:
+          - model
+          - unit
+      - name: FACTION
+        synonyms:
+          - Faction
+        description: The faction or side that the unit is aligned with in the game.
+        expr: FACTION
+        data_type: VARCHAR(16777216)
+        access_modifier: public_access
+        sample_values:
+          - Aeldari
+          - Daemons
+          - Chaos Knights
+      - name: IS_LINKED_CHILD
+        synonyms:
+          - Is Linked Child
+        description: Indicates whether the unit is a linked child unit.
+        expr: IS_LINKED_CHILD
+        data_type: BOOLEAN
+        access_modifier: public_access
+        sample_values:
+          - "0"
+          - "1"
+      - name: IS_TOP_LEVEL
+        synonyms:
+          - Is Top Level
+        description: Indicates whether the unit is a top-level unit.
+        expr: IS_TOP_LEVEL
+        data_type: BOOLEAN
+        access_modifier: public_access
+        sample_values:
+          - "1"
+          - "0"
+      - name: PARENT_UNIT
+        synonyms:
+          - Parent Unit
+        description: The parent unit to which this unit is linked.
+        expr: PARENT_UNIT
+        data_type: VARCHAR(16777216)
+        access_modifier: public_access
+        sample_values:
+          - Dark Reapers
+          - Dire Avengers
+      - name: UNIT_ID
+        synonyms:
+          - Unit Id (Units)
+        description: The unique identifier for the unit.
+        expr: UNIT_ID
+        data_type: VARCHAR(16777216)
+        access_modifier: public_access
+        sample_values:
+          - 828d-840a-9a67-9074
+          - 69f4-c990-93b4-20fc
+          - df57-7a59-75eb-ce63
+      - name: UNIT_NAME
+        synonyms:
+          - Unit Name
+        description: The name of the unit.
+        expr: UNIT_NAME
+        data_type: VARCHAR(16777216)
+        access_modifier: public_access
+        sample_values:
+          - Asurmen
+          - Autarch Skyrunner
+          - Autarch
+    facts:
+      - name: ARMOUR_SAVE
+        synonyms:
+          - Armour Save
+        description: Armour Save
+        expr: ARMOUR_SAVE
+        data_type: "NUMBER(38,0)"
+        access_modifier: public_access
+        sample_values:
+          - "2"
+          - "3"
+          - "4"
+      - name: INVULNERABLE_SAVE
+        synonyms:
+          - Invulnerable Save
+        description: Invulnerable Save
+        expr: INVULNERABLE_SAVE
+        data_type: "NUMBER(38,0)"
+        access_modifier: public_access
+        sample_values:
+          - "3"
+          - "4"
+      - name: LEADERSHIP
+        synonyms:
+          - Leadership
+        description: Leadership
+        expr: LEADERSHIP
+        data_type: "NUMBER(38,0)"
+        access_modifier: public_access
+        sample_values:
+          - "6"
+          - "8"
+          - "7"
+      - name: MOVE_INCHES
+        synonyms:
+          - Move Inches
+        description: Move Inches
+        expr: MOVE_INCHES
+        data_type: "NUMBER(38,0)"
+        access_modifier: public_access
+        sample_values:
+          - "7"
+          - "14"
+          - "10"
+      - name: OBJECTIVE_CONTROL
+        synonyms:
+          - Objective Control
+        description: Objective Control
+        expr: OBJECTIVE_CONTROL
+        data_type: "NUMBER(38,0)"
+        access_modifier: public_access
+        sample_values:
+          - "1"
+          - "2"
+          - "5"
+      - name: POINTS
+        synonyms:
+          - Points
+        description: Points
+        expr: POINTS
+        data_type: "NUMBER(38,0)"
+        access_modifier: public_access
+        sample_values:
+          - "120"
+          - "80"
+          - "65"
+      - name: TOUGHNESS
+        synonyms:
+          - Toughness
+        description: Toughness
+        expr: TOUGHNESS
+        data_type: "NUMBER(38,0)"
+        access_modifier: public_access
+        sample_values:
+          - "3"
+          - "4"
+          - "12"
+      - name: WOUNDS
+        synonyms:
+          - Wounds
+        description: Wounds
+        expr: WOUNDS
+        data_type: "NUMBER(38,0)"
+        access_modifier: public_access
+        sample_values:
+          - "5"
+          - "4"
+          - "14"
+  - name: WEAPONS
+    description: "The table contains records of various types of weapons, primarily for use in a specific game or simulation. Each record represents a single weapon and includes details about its characteristics, such as its type, range, and damage output."
+    base_table:
+      database: TIL_PLAYGROUND
+      schema: WH40K
+      table: WEAPONS
+    primary_key:
+      columns:
+        - WEAPON_ID
+    dimensions:
+      - name: ATTACKS
+        synonyms:
+          - Attacks
+        description: The number of attacks the weapon can make.
+        expr: ATTACKS
+        data_type: VARCHAR(16777216)
+        access_modifier: public_access
+        sample_values:
+          - 2D6
+          - "4"
+          - "3"
+      - name: DAMAGE
+        synonyms:
+          - Damage
+        description: The amount of damage the weapon inflicts.
+        expr: DAMAGE
+        data_type: VARCHAR(16777216)
+        access_modifier: public_access
+        sample_values:
+          - "1"
+          - D6+1
+          - "2"
+      - name: RANGE_INCHES
+        synonyms:
+          - Range Inches
+        description: The effective range of the weapon in inches.
+        expr: RANGE_INCHES
+        data_type: VARCHAR(16777216)
+        access_modifier: public_access
+        sample_values:
+          - 48"
+          - 36"
+          - Melee
+      - name: STRENGTH
+        synonyms:
+          - Strength
+        description: "The strength value of the weapon, indicating its power."
+        expr: STRENGTH
+        data_type: VARCHAR(16777216)
+        access_modifier: public_access
+        sample_values:
+          - "6"
+          - "12"
+          - "4"
+      - name: UNIT_ID
+        synonyms:
+          - Unit Id (Weapons)
+        description: The unique identifier for the unit associated with the weapon.
+        expr: UNIT_ID
+        data_type: VARCHAR(16777216)
+        access_modifier: public_access
+        sample_values:
+          - b37a-8686-db2c-8cbd
+          - 9335-74d9-ad68-3ff7
+          - 9c1a-7efd-ed36-440e
+      - name: UNIT_NAME
+        synonyms:
+          - Unit Name (Weapons)
+        description: The name of the unit associated with the weapon.
+        expr: UNIT_NAME
+        data_type: VARCHAR(16777216)
+        access_modifier: public_access
+        sample_values:
+          - Mek Gunz
+          - Ares Gunship
+          - Orion Assault Dropship
+      - name: WEAPON
+        synonyms:
+          - Weapon
+        description: The name of the weapon.
+        expr: WEAPON
+        data_type: VARCHAR(16777216)
+        access_modifier: public_access
+        sample_values:
+          - 1-2 Bubblechukka - big bubble
+          - 2x Arachnus heavy blaze cannon
+          - 2x Cognis heavy stubber
+      - name: WEAPON_ID
+        synonyms:
+          - Weapon Id
+        description: The unique identifier for the weapon.
+        expr: WEAPON_ID
+        data_type: "NUMBER(38,0)"
+        access_modifier: public_access
+        sample_values:
+          - "1"
+          - "2"
+          - "3"
+      - name: _TYPE
+        synonyms:
+          - Type
+        description: The type or category of the weapon.
+        expr: TYPE
+        data_type: VARCHAR(16777216)
+        access_modifier: public_access
+        sample_values:
+          - ranged
+          - melee
+    facts:
+      - name: ARMOUR_PENETRATION
+        synonyms:
+          - Armour Penetration
+        description: Armour Penetration
+        expr: ARMOUR_PENETRATION
+        data_type: "NUMBER(38,0)"
+        access_modifier: public_access
+        sample_values:
+          - "1"
+          - "3"
+          - "0"
+      - name: ATTACKS_AVG
+        synonyms:
+          - Attacks Avg
+        description: Attacks Avg
+        expr: ATTACKS_AVG
+        data_type: "NUMBER(38,1)"
+        access_modifier: public_access
+        sample_values:
+          - "7.0"
+          - "4.0"
+          - "3.0"
+      - name: ATTACKS_MAX
+        synonyms:
+          - Attacks Max
+        description: Attacks Max
+        expr: ATTACKS_MAX
+        data_type: "NUMBER(38,0)"
+        access_modifier: public_access
+        sample_values:
+          - "12"
+          - "4"
+          - "3"
+      - name: ATTACKS_MIN
+        synonyms:
+          - Attacks Min
+        description: Attacks Min
+        expr: ATTACKS_MIN
+        data_type: "NUMBER(38,0)"
+        access_modifier: public_access
+        sample_values:
+          - "2"
+          - "4"
+          - "5"
+      - name: DAMAGE_AVG
+        synonyms:
+          - Damage Avg
+        description: Damage Avg
+        expr: DAMAGE_AVG
+        data_type: "NUMBER(38,1)"
+        access_modifier: public_access
+        sample_values:
+          - "1.0"
+          - "4.5"
+          - "2.0"
+      - name: DAMAGE_MAX
+        synonyms:
+          - Damage Max
+        description: Damage Max
+        expr: DAMAGE_MAX
+        data_type: "NUMBER(38,0)"
+        access_modifier: public_access
+        sample_values:
+          - "1"
+          - "7"
+          - "2"
+      - name: DAMAGE_MIN
+        synonyms:
+          - Damage Min
+        description: Damage Min
+        expr: DAMAGE_MIN
+        data_type: "NUMBER(38,0)"
+        access_modifier: public_access
+        sample_values:
+          - "1"
+          - "2"
+          - "3"
+      - name: SKILL
+        synonyms:
+          - Skill
+        description: Skill
+        expr: SKILL
+        data_type: "NUMBER(38,0)"
+        access_modifier: public_access
+        sample_values:
+          - "4"
+          - "2"
+          - "3"
+  - name: WEAPON_KEYWORDS
+    description: "The table contains records of keywords associated with specific weapons. Each record represents a keyword and its corresponding weapon, with a unique identifier linking the keyword to the weapon."
+    base_table:
+      database: TIL_PLAYGROUND
+      schema: WH40K
+      table: WEAPON_KEYWORDS
+    dimensions:
+      - name: KEYWORDS
+        synonyms:
+          - Keywords
+        description: "Keywords associated with the weapon, describing its characteristics or abilities."
+        expr: KEYWORDS
+        data_type: VARCHAR(16777216)
+        access_modifier: public_access
+        sample_values:
+          - Bubblechukka
+          - Blast
+      - name: WEAPON
+        synonyms:
+          - Weapon (Weapon Keywords)
+        description: The name of the weapon associated with the keywords.
+        expr: WEAPON
+        data_type: VARCHAR(16777216)
+        access_modifier: public_access
+        sample_values:
+          - 1-2 Bubblechukka - big bubble
+          - 2x Arachnus heavy blaze cannon
+          - 2x Cognis heavy stubber
+      - name: WEAPON_ID
+        synonyms:
+          - Weapon Id (Weapon Keywords)
+        description: The unique identifier for the weapon associated with the keywords.
+        expr: WEAPON_ID
+        data_type: "NUMBER(38,0)"
+        access_modifier: public_access
+        sample_values:
+          - "1"
+          - "2"
+          - "3"
+relationships:
+  - name: ABILITIES_TO_UNITS
+    left_table: ABILITIES
+    right_table: UNITS
+    relationship_columns:
+      - left_column: UNIT_ID
+        right_column: UNIT_ID
+    relationship_type: many_to_one
+  - name: KEYWORDS_TO_UNITS
+    left_table: KEYWORDS
+    right_table: UNITS
+    relationship_columns:
+      - left_column: UNIT_ID
+        right_column: UNIT_ID
+    relationship_type: many_to_one
+  - name: WEAPONS_TO_UNITS
+    left_table: WEAPONS
+    right_table: UNITS
+    relationship_columns:
+      - left_column: UNIT_ID
+        right_column: UNIT_ID
+    relationship_type: many_to_one
+  - name: WEAPON_KEYWORDS_TO_WEAPONS
+    left_table: WEAPON_KEYWORDS
+    right_table: WEAPONS
+    relationship_columns:
+      - left_column: WEAPON_ID
+        right_column: WEAPON_ID
+    relationship_type: many_to_one

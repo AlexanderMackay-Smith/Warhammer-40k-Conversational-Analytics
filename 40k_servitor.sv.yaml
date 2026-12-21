@@ -4,8 +4,8 @@ tables:
   - name: ABILITIES
     description: "One row per unit and ability. A unit appears once for each of its abilities, and the same ability can belong to many units. Use for questions about what abilities a unit has or what a named ability does."
     base_table:
-      database: TIL_PLAYGROUND
-      schema: WH40K
+      database: YOUR_DATABASE
+      schema: YOUR_SCHEMA
       table: ABILITIES
     dimensions:
       - name: ABILITY_CATEGORY
@@ -62,8 +62,8 @@ tables:
   - name: KEYWORDS
     description: "One row per unit and keyword. A single unit can appear multiple times, once for each keyword. Use for questions about unit keywords such as Fly or Infantry, and for factions (keywords starting 'Faction: ')."
     base_table:
-      database: TIL_PLAYGROUND
-      schema: WH40K
+      database: YOUR_DATABASE
+      schema: YOUR_SCHEMA
       table: KEYWORDS
     dimensions:
       - name: IS_PRIMARY
@@ -112,8 +112,8 @@ tables:
   - name: UNITS
     description: "One row per unit or model, with its stats (move, toughness, saves, wounds, leadership, objective control) and points cost. Use for stat lookups and comparisons between units. Joins to weapons, abilities and keywords on UNIT_ID."
     base_table:
-      database: TIL_PLAYGROUND
-      schema: WH40K
+      database: YOUR_DATABASE
+      schema: YOUR_SCHEMA
       table: UNITS
     primary_key:
       columns:
@@ -317,8 +317,8 @@ tables:
   - name: WEAPONS
     description: "One row per weapon carried by a unit, with its range, attacks, skill, strength, armour penetration and damage. Dice values (such as D6+1) also have min, max and average columns for comparing weapons. Use SELECT DISTINCT, as the same weapon can appear more than once."
     base_table:
-      database: TIL_PLAYGROUND
-      schema: WH40K
+      database: YOUR_DATABASE
+      schema: YOUR_SCHEMA
       table: WEAPONS
     primary_key:
       columns:
@@ -527,8 +527,8 @@ tables:
   - name: WEAPON_KEYWORDS
     description: "One row per weapon and weapon keyword, such as Blast, Melta or Torrent. Use to find weapons with a given keyword. Joins to weapons on WEAPON_ID."
     base_table:
-      database: TIL_PLAYGROUND
-      schema: WH40K
+      database: YOUR_DATABASE
+      schema: YOUR_SCHEMA
       table: WEAPON_KEYWORDS
     dimensions:
       - name: KEYWORDS

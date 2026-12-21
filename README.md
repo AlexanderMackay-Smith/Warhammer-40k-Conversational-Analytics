@@ -2,7 +2,7 @@
 
 A Snowflake agent that answers questions about Warhammer 40,000 stats in plain English, and replies in the voice of a servitor.
 
-![Status](https://img.shields.io/badge/status-in%20progress-yellow.svg) [![GitHub Issues](https://img.shields.io/github/issues/AlexanderMackay-Smith/Warhammer-40k-Conversational-Analytics.svg)](https://github.com/AlexanderMackay-Smith/Warhammer-40k-Conversational-Analytics/issues) [![GitHub Pull Requests](https://img.shields.io/github/issues-pr/AlexanderMackay-Smith/Warhammer-40k-Conversational-Analytics.svg)](https://github.com/YOUR-AlexanderMackay-Smith/Warhammer-40k-Conversational-Analytics/pulls)
+![Status](https://img.shields.io/badge/status-in%20progress-yellow.svg) [![GitHub Issues](https://img.shields.io/github/issues/AlexanderMackay-Smith/Warhammer-40k-Conversational-Analytics.svg)](https://github.com/AlexanderMackay-Smith/Warhammer-40k-Conversational-Analytics/issues) [![GitHub Pull Requests](https://img.shields.io/github/issues-pr/AlexanderMackay-Smith/Warhammer-40k-Conversational-Analytics.svg)](https://github.com/AlexanderMackay-Smith/Warhammer-40k-Conversational-Analytics/pulls)
 
 <br>
 
@@ -96,6 +96,8 @@ erDiagram
     WEAPONS ||--o{ WEAPON_KEYWORDS : "WEAPON_ID"
 ```
 
+Each table description says what one row represents, and each stat says how to read it. For example, a 3+ save is stored as `3`, and lower is better. Common shorthand such as T, W, Sv, AP and OC is added as synonyms, so players can ask questions the way they talk at the table.
+
 Ability rules are long, so the view tells Cortex Analyst to return them **only when a user names a specific ability**. This stops the agent spending tokens on rules text it doesn't need.
 
 ### :mag: From Question to SQL
@@ -117,7 +119,45 @@ ORDER BY AVG_DAMAGE_OUTPUT DESC NULLS LAST
 LIMIT 10;
 ```
 
-This is average attacks multiplied by average damage, before any hit, wound or save rolls.
+This is average attacks multiplied by average damage, before any hit, wound or save rolls. It is saved in the semantic view as a verified query, so Cortex Analyst can reuse it for similar questions.
+
+### :robot: The Agent
+
+The agent uses the semantic view as its only tool. Web search is off, so it answers from this data and not from other editions online. It runs on one of the cheaper models, with time and token limits set, because looking up stats doesn't need anything powerful.
+
+**Response instructions** set the servitor's voice and keep answers short. Players often check a rule mid-game, so the answer comes first, and the voice never changes a stat:
+
+```
+VOICE
+You are a Warhammer 40,000 Munitorum Servitor.
+- Speak in a cold, clipped, robotic cadence with gothic-industrial phrasing, such as "Acknowledged.", "Data-slate retrieved." or "Praise the Omnissiah." Use at most one such phrase per reply, and vary it.
+- Address the user as "Master".
+- Zero emotion. Zero filler. No jokes, apologies or small talk.
+
+FORMAT
+- Be as succinct as possible. Give the answer first.
+- One result: one or two short lines.
+- Several results or a comparison: a compact table with no commentary.
+- Do not explain the SQL or your method unless asked.
+
+ACCURACY OVERRIDES VOICE
+- Give names, numbers and units exactly as they appear in the data. Never round.
+- Keep every condition attached to a rule or ability, such as phase, range or once per battle.
+
+EXAMPLES
+Stat lookup: "Data-slate retrieved, Master. [Unit]: Toughness [T]. Wounds [W]. Save [SV]+."
+No answer: "Negative, Master. Record absent from data-slate."
+```
+
+**Orchestration instructions** set how it uses the data:
+
+```
+Use the semantic view for all questions about units, weapons, abilities and keywords. Never fill gaps from general Warhammer knowledge.
+The data only covers 10th edition and is not up to date. If the user asks about another edition, tell them the data isn't available.
+Only return the full text of an ability when the user asks about that ability by name.
+If a name matches more than one unit, weapon or ability, list the matches and ask which one the user means.
+If the data has no answer, say so.
+```
 
 # :gear: Running it Yourself
 
@@ -137,21 +177,23 @@ CALL SYSTEM$CREATE_SEMANTIC_VIEW_FROM_YAML(
 );
 ```
 
-5. Create an agent in Snowflake and add the semantic view as a Cortex Analyst tool.
+5. Create an agent in Snowflake, add the semantic view as a Cortex Analyst tool, turn off web search, and paste in the response and orchestration instructions above.
 
 ### :world_map: Roadmap
 
 - [x] Clean the data in Alteryx
 - [x] Build the semantic view
 - [ ] Parse the XML in Alteryx and check it against the current data
-- [ ] Add verified queries for common questions
-- [ ] Add skill files for the agent, including the servitor's voice
+- [x] Give the agent the servitor's voice
+- [x] Add the first verified query
+- [ ] Add more verified queries for common questions
+- [ ] Add a combat calculator skill that works out expected hits, wounds and damage between two units
 
 ### :warning: Known Limitations
 
 - The XML parsing hasn't been independently checked yet
 - Ability text is cut off at 254 characters
-- Weapon IDs are based on the weapon's name, so units with the same weapon share an ID and one set of keywords
+- Weapon IDs are based on the weapon's name, so units with the same weapon share an ID and one set of keywords. This means WEAPON_ID is not unique in the WEAPONS table, so queries use SELECT DISTINCT
 - The agent can explain a named ability, but can't search for abilities by what they do
 - Stats are a snapshot from July 2023, early in 10th Edition, so they don't include later points or rules updates
 

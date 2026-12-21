@@ -2,7 +2,7 @@ name: WH40K_STATS
 execute_as: OWNER
 tables:
   - name: ABILITIES
-    description: The table contains records of unit abilities in a game. Each record represents a specific ability and includes details about the unit and the ability's category and description.
+    description: "One row per unit and ability. A unit appears once for each of its abilities, and the same ability can belong to many units. Use for questions about what abilities a unit has or what a named ability does."
     base_table:
       database: TIL_PLAYGROUND
       schema: WH40K
@@ -60,7 +60,7 @@ tables:
           - 0119-8c04-435e-c782
           - 01d2-1f35-606f-1664
   - name: KEYWORDS
-    description: "The table contains records of keywords associated with units. Each record represents a single keyword and includes details about its relationship to a unit, including whether it is a primary keyword."
+    description: "One row per unit and keyword. A single unit can appear multiple times, once for each keyword. Use for questions about unit keywords such as Fly or Infantry, and for factions (keywords starting 'Faction: ')."
     base_table:
       database: TIL_PLAYGROUND
       schema: WH40K
@@ -110,7 +110,7 @@ tables:
           - Knight Despoiler
           - World Eaters Daemon Prince with wings
   - name: UNITS
-    description: "The table contains records of units in a game universe. Each record represents a single unit and includes details about its characteristics, abilities, and affiliations."
+    description: "One row per unit or model, with its stats (move, toughness, saves, wounds, leadership, objective control) and points cost. Use for stat lookups and comparisons between units. Joins to weapons, abilities and keywords on UNIT_ID."
     base_table:
       database: TIL_PLAYGROUND
       schema: WH40K
@@ -217,7 +217,9 @@ tables:
       - name: ARMOUR_SAVE
         synonyms:
           - Armour Save
-        description: Armour Save
+          - Sv
+          - save
+        description: "Armour save roll needed, e.g. 3 means 3+. Lower is better."
         expr: ARMOUR_SAVE
         data_type: "NUMBER(38,0)"
         access_modifier: public_access
@@ -228,7 +230,8 @@ tables:
       - name: INVULNERABLE_SAVE
         synonyms:
           - Invulnerable Save
-        description: Invulnerable Save
+          - invuln
+        description: "Invulnerable save roll needed, e.g. 4 means 4+. Lower is better. Empty if the unit has none."
         expr: INVULNERABLE_SAVE
         data_type: "NUMBER(38,0)"
         access_modifier: public_access
@@ -238,7 +241,8 @@ tables:
       - name: LEADERSHIP
         synonyms:
           - Leadership
-        description: Leadership
+          - Ld
+        description: "Leadership roll needed for Battle-shock tests, e.g. 6 means 6+. Lower is better."
         expr: LEADERSHIP
         data_type: "NUMBER(38,0)"
         access_modifier: public_access
@@ -249,7 +253,10 @@ tables:
       - name: MOVE_INCHES
         synonyms:
           - Move Inches
-        description: Move Inches
+          - M
+          - movement
+          - speed
+        description: "Move characteristic in inches."
         expr: MOVE_INCHES
         data_type: "NUMBER(38,0)"
         access_modifier: public_access
@@ -260,7 +267,8 @@ tables:
       - name: OBJECTIVE_CONTROL
         synonyms:
           - Objective Control
-        description: Objective Control
+          - OC
+        description: "Objective Control characteristic: how much the unit counts towards holding an objective."
         expr: OBJECTIVE_CONTROL
         data_type: "NUMBER(38,0)"
         access_modifier: public_access
@@ -271,7 +279,10 @@ tables:
       - name: POINTS
         synonyms:
           - Points
-        description: Points
+          - points cost
+          - pts
+          - cost
+        description: "Points cost of the unit."
         expr: POINTS
         data_type: "NUMBER(38,0)"
         access_modifier: public_access
@@ -282,7 +293,8 @@ tables:
       - name: TOUGHNESS
         synonyms:
           - Toughness
-        description: Toughness
+          - T
+        description: "Toughness characteristic. Higher is harder to wound."
         expr: TOUGHNESS
         data_type: "NUMBER(38,0)"
         access_modifier: public_access
@@ -293,7 +305,8 @@ tables:
       - name: WOUNDS
         synonyms:
           - Wounds
-        description: Wounds
+          - W
+        description: "Wounds characteristic per model."
         expr: WOUNDS
         data_type: "NUMBER(38,0)"
         access_modifier: public_access
@@ -302,7 +315,7 @@ tables:
           - "4"
           - "14"
   - name: WEAPONS
-    description: "The table contains records of various types of weapons, primarily for use in a specific game or simulation. Each record represents a single weapon and includes details about its characteristics, such as its type, range, and damage output."
+    description: "One row per weapon carried by a unit, with its range, attacks, skill, strength, armour penetration and damage. Dice values (such as D6+1) also have min, max and average columns for comparing weapons. Use SELECT DISTINCT, as the same weapon can appear more than once."
     base_table:
       database: TIL_PLAYGROUND
       schema: WH40K
@@ -399,10 +412,11 @@ tables:
           - "1"
           - "2"
           - "3"
-      - name: _TYPE
+      - name: WEAPON_TYPE
         synonyms:
           - Type
-        description: The type or category of the weapon.
+          - ranged or melee
+        description: "Whether the weapon is ranged or melee."
         expr: TYPE
         data_type: VARCHAR(16777216)
         access_modifier: public_access
@@ -413,7 +427,8 @@ tables:
       - name: ARMOUR_PENETRATION
         synonyms:
           - Armour Penetration
-        description: Armour Penetration
+          - AP
+        description: "Armour penetration as a positive number, e.g. 2 means AP -2. Higher is better."
         expr: ARMOUR_PENETRATION
         data_type: "NUMBER(38,0)"
         access_modifier: public_access
@@ -424,7 +439,8 @@ tables:
       - name: ATTACKS_AVG
         synonyms:
           - Attacks Avg
-        description: Attacks Avg
+          - average attacks
+        description: "Average number of attacks, with dice converted to their average (2D6 = 7.0)."
         expr: ATTACKS_AVG
         data_type: "NUMBER(38,1)"
         access_modifier: public_access
@@ -435,7 +451,8 @@ tables:
       - name: ATTACKS_MAX
         synonyms:
           - Attacks Max
-        description: Attacks Max
+          - maximum attacks
+        description: "Highest possible number of attacks."
         expr: ATTACKS_MAX
         data_type: "NUMBER(38,0)"
         access_modifier: public_access
@@ -446,7 +463,8 @@ tables:
       - name: ATTACKS_MIN
         synonyms:
           - Attacks Min
-        description: Attacks Min
+          - minimum attacks
+        description: "Lowest possible number of attacks."
         expr: ATTACKS_MIN
         data_type: "NUMBER(38,0)"
         access_modifier: public_access
@@ -457,7 +475,8 @@ tables:
       - name: DAMAGE_AVG
         synonyms:
           - Damage Avg
-        description: Damage Avg
+          - average damage
+        description: "Average damage per attack, with dice converted to their average (D6+1 = 4.5)."
         expr: DAMAGE_AVG
         data_type: "NUMBER(38,1)"
         access_modifier: public_access
@@ -468,7 +487,8 @@ tables:
       - name: DAMAGE_MAX
         synonyms:
           - Damage Max
-        description: Damage Max
+          - maximum damage
+        description: "Highest possible damage per attack."
         expr: DAMAGE_MAX
         data_type: "NUMBER(38,0)"
         access_modifier: public_access
@@ -479,7 +499,8 @@ tables:
       - name: DAMAGE_MIN
         synonyms:
           - Damage Min
-        description: Damage Min
+          - minimum damage
+        description: "Lowest possible damage per attack."
         expr: DAMAGE_MIN
         data_type: "NUMBER(38,0)"
         access_modifier: public_access
@@ -490,7 +511,12 @@ tables:
       - name: SKILL
         synonyms:
           - Skill
-        description: Skill
+          - BS
+          - WS
+          - Ballistic Skill
+          - Weapon Skill
+          - hit roll
+        description: "Ballistic Skill (ranged) or Weapon Skill (melee): the roll needed to hit, e.g. 3 means 3+. Lower is better."
         expr: SKILL
         data_type: "NUMBER(38,0)"
         access_modifier: public_access
@@ -499,7 +525,7 @@ tables:
           - "2"
           - "3"
   - name: WEAPON_KEYWORDS
-    description: "The table contains records of keywords associated with specific weapons. Each record represents a keyword and its corresponding weapon, with a unique identifier linking the keyword to the weapon."
+    description: "One row per weapon and weapon keyword, such as Blast, Melta or Torrent. Use to find weapons with a given keyword. Joins to weapons on WEAPON_ID."
     base_table:
       database: TIL_PLAYGROUND
       schema: WH40K
@@ -566,3 +592,22 @@ relationships:
       - left_column: WEAPON_ID
         right_column: WEAPON_ID
     relationship_type: many_to_one
+verified_queries:
+  - name: SPACE_MARINE_HIGHEST_AVG_DAMAGE
+    question: Which Space Marine weapon has the highest average damage output?
+    sql: |-
+      SELECT DISTINCT
+          w.UNIT_NAME,
+          w.WEAPON,
+          w.ATTACKS,
+          w.DAMAGE,
+          w.ATTACKS_AVG * w.DAMAGE_AVG AS AVG_DAMAGE_OUTPUT
+      FROM WEAPONS w
+      JOIN KEYWORDS k
+          ON k.UNIT_ID = w.UNIT_ID
+      WHERE k.KEYWORD = 'Faction: Adeptus Astartes'
+      ORDER BY AVG_DAMAGE_OUTPUT DESC NULLS LAST
+      LIMIT 10
+    verified_at: 1797843600
+    verified_by: ALEXANDERMACKAYSMITH
+    use_as_onboarding_question: true

@@ -111,8 +111,8 @@ SELECT DISTINCT
     w.ATTACKS,
     w.DAMAGE,
     w.ATTACKS_AVG * w.DAMAGE_AVG AS AVG_DAMAGE_OUTPUT
-FROM TIL_PLAYGROUND.WH40K.WEAPONS w
-JOIN TIL_PLAYGROUND.WH40K.KEYWORDS k
+FROM YOUR_DATABASE.YOUR_SCHEMA.WEAPONS w
+JOIN YOUR_DATABASE.YOUR_SCHEMA.KEYWORDS k
     ON k.UNIT_ID = w.UNIT_ID
 WHERE k.KEYWORD = 'Faction: Adeptus Astartes'
 ORDER BY AVG_DAMAGE_OUTPUT DESC NULLS LAST
@@ -165,7 +165,7 @@ You need Alteryx Designer and a Snowflake account with Cortex Analyst.
 
 1. Open the Alteryx workflow, point the input and output tools at your own folders, enable the containers and run it.
 2. Load each output CSV into the matching Snowflake table listed above.
-3. In the YAML, change `TIL_PLAYGROUND` and `WH40K` to your own database and schema.
+3. In the YAML, replace `YOUR_DATABASE` and `YOUR_SCHEMA` with your own database and schema.
 4. Create the semantic view from the YAML:
 
 ```sql
